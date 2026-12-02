@@ -18,6 +18,13 @@ From the private monorepo root:
 
 See [VERIFY_DOWNLOAD.md](./VERIFY_DOWNLOAD.md).
 
+## Security disclosures
+
+1. On the GitHub repo, enable **Private vulnerability reporting**: **Settings → Security → Private vulnerability reporting** (so the button in [SECURITY.md](../SECURITY.md) works for reporters).
+2. Triage incoming **Security advisories**; reproduce on a test wallet only.
+3. Fix on `main`, publish with `publish-public-github.ps1`, tag release + SHA256SUMS if the fix affects shipped APKs.
+4. Publish the GitHub advisory (credit reporter if agreed); link the fixing commit or release.
+
 ## Do not commit
 
 - `node_modules/`, `android/`, `.expo/`, `dist/*.apk`

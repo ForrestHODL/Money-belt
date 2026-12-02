@@ -145,8 +145,11 @@ npx tsc --noEmit
 
 | Doc | Purpose |
 |-----|---------|
+| [SECURITY.md](./SECURITY.md) | Vulnerability disclosure (private reports) |
 | [docs/THREAT_MODEL.md](./docs/THREAT_MODEL.md) | Security goals and limits |
 | [docs/VERIFY_DOWNLOAD.md](./docs/VERIFY_DOWNLOAD.md) | SHA-256 APK verification |
+
+**Found a security issue?** [Report privately via GitHub Security Advisories](https://github.com/ForrestHODL/Money-belt/security/advisories/new)—not a public issue.
 
 ## License
 
