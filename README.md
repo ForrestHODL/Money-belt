@@ -1,6 +1,6 @@
 # Money Belt
 
-> ## ⚠️ Beta — you accept all risk
+> ## ⚠️ Beta  -  you accept all risk
 >
 > **Money Belt is beta, experimental wallet software.** It is **not** audited for production use. Much of the project was developed with **AI-assisted coding**; defects may remain.
 >
@@ -8,9 +8,9 @@
 >
 > All GitHub **releases are pre-release / beta** (current: **`v0.1.0-beta.1`**). Full notice: **[docs/BETA.md](docs/BETA.md)**.
 
-Stealth Android **mainnet** Bitcoin wallet: it opens as a graphing calculator. StrongBox + **YubiKey 5 NFC (PIV)** guard the seed on the device. You supply your own [Mempool](https://mempool.space/) API (clearnet or `.onion` + Tor). Money Belt does **not** generate a seed for you—you import a BIP39 phrase you created offline.
+Stealth Android **mainnet** Bitcoin wallet: it opens as a graphing calculator. StrongBox + **YubiKey 5 NFC (PIV)** guard the seed on the device. You supply your own [Mempool](https://mempool.space/) API (clearnet or `.onion` + Tor). Money Belt does **not** generate a seed for you - you import a BIP39 phrase you created offline.
 
-**Package id (Money Belt build):** `io.moneybelt.wallet` — can install beside a personal build.
+**Package id (Money Belt build):** `io.moneybelt.wallet`  -  can install beside a personal build.
 
 ## Screenshots
 
@@ -18,11 +18,11 @@ The launcher name is **Graphing Calculator**. Wallet flows open only after your 
 
 | | |
 |:---:|:---:|
-| **Calculator disguise (home screen)** | **App drawer** — looks like a normal calculator app |
+| **Calculator disguise (home screen)** | **App drawer**  -  looks like a normal calculator app |
 | ![TI-84 style calculator front](docs/screenshots/01-calculator-disguise.png) | ![Graphing Calculator in the launcher](docs/screenshots/05-launcher-app-drawer.png) |
-| **YubiKey unlock** (StrongBox + PIV) | **Startup** — Tor optional for `.onion` Mempool |
+| **YubiKey unlock** (StrongBox + PIV) | **Startup**  -  Tor optional for `.onion` Mempool |
 | ![Hold YubiKey to finish unlock](docs/screenshots/02-yubikey-unlock.png) | ![Network setup / Tor ready](docs/screenshots/03-network-setup-tor.png) |
-| **Receive** — native segwit, labels, QR | |
+| **Receive**  -  native segwit, labels, QR | |
 | ![Receive bitcoin with QR and bc1 address](docs/screenshots/04-receive-bitcoin.png) | |
 
 ---
@@ -39,7 +39,7 @@ The launcher name is **Graphing Calculator**. Wallet flows open only after your 
 
 The launcher shows **Graphing Calculator**. That is intentional.
 
-**v0.1.0-beta.1 package name:** the published APK uses Android package `com.graphingcalc.tools`. Building from source with `MONEY_BELT_VARIANT=public` produces `io.moneybelt.wallet` so it can sit beside a personal install. On Windows, native release builds may hit path-length limits—use **WSL/Linux** or CI for `io.moneybelt.wallet` builds.
+**v0.1.0-beta.1 package name:** the published APK uses Android package `com.graphingcalc.tools`. Building from source with `MONEY_BELT_VARIANT=public` produces `io.moneybelt.wallet` so it can sit beside a personal install. On Windows, native release builds may hit path-length limits - use **WSL/Linux** or CI for `io.moneybelt.wallet` builds.
 
 ### Verify the download
 
@@ -73,7 +73,7 @@ The hash must match exactly. More detail: [docs/VERIFY_DOWNLOAD.md](docs/VERIFY_
 | Android phone with **StrongBox** | Hardware AES wrap for the vault |
 | **YubiKey 5 NFC** | PIV RSA wrap; NFC during unlock and first setup |
 | **Your Mempool base URL** | Block explorer / broadcast / fees (self-hosted recommended) |
-| **BIP39 phrase (12 or 24 words)** | Created **offline** by you—see below |
+| **BIP39 phrase (12 or 24 words)** | Created **offline** by you - see below |
 | **NFC on** | Settings → NFC enabled for Yubi steps |
 
 Optional: Tor in **Settings → Network** for `.onion` Mempool hosts.
@@ -84,11 +84,11 @@ Optional: Tor in **Settings → Network** for `.onion` Mempool hosts.
 
 Money Belt **only imports** a phrase. Pick one path:
 
-### Option A — BIP85 (deterministic child mnemonic)
+### Option A  -  BIP85 (deterministic child mnemonic)
 
 Use a BIP85-compatible tool offline (another hardware wallet, Specter, etc.) to derive a **12- or 24-word** mnemonic dedicated to this phone. Write it on paper or steel **before** opening Money Belt.
 
-### Option B — Eleven dice words + Money Belt checksum (12-word)
+### Option B  -  Eleven dice words + Money Belt checksum (12-word)
 
 1. Offline, roll dice and map to [BIP39 wordlist](https://github.com/bitcoin/bips/blob/master/bip-0039/english.txt) until you have **11 valid words**.
 2. In setup (**Import 12 or 24 words**), type those **11 words**.
@@ -96,7 +96,7 @@ Use a BIP85-compatible tool offline (another hardware wallet, Specter, etc.) to 
 4. For **24 words**, use **23 words** + Fill checksum / pick the 24th.
 
 General offline guidance (dice / entropy):  
-**[Blockstream — Generate a recovery phrase offline](https://help.blockstream.com/generate-recovery-phrase-offline)**
+**[Blockstream  -  Generate a recovery phrase offline](https://help.blockstream.com/generate-recovery-phrase-offline)**
 
 Never photograph the phrase. Never paste it into cloud notes.
 
@@ -119,10 +119,10 @@ You see a **graphing calculator**. It behaves like a normal calculator.
 
 You walk through:
 
-1. **StrongBox** — Probes hardware. Use a **physical phone** (emulator can skip some steps for dev only).
-2. **Connect Mempool** — Enter your Mempool API URL (e.g. `https://your-host/api` or `http://xxxx.onion/api`). Run **Test connection**.
-3. **Import 12 or 24 words** — Paste or type your **offline** phrase (or 11/23 words + checksum as above). Confirm fingerprint if shown.
-4. **Bind YubiKey** — Enter your **YubiKey PIV PIN** (4–8 digits). Hold the **YubiKey 5 NFC** on the phone **10–15 seconds** while it generates a PIV RSA key. Do not remove early.
+1. **StrongBox**  -  Probes hardware. Use a **physical phone** (emulator can skip some steps for dev only).
+2. **Connect Mempool**  -  Enter your Mempool API URL (e.g. `https://your-host/api` or `http://xxxx.onion/api`). Run **Test connection**.
+3. **Import 12 or 24 words**  -  Paste or type your **offline** phrase (or 11/23 words + checksum as above). Confirm fingerprint if shown.
+4. **Bind YubiKey**  -  Enter your **YubiKey PIV PIN** (4–8 digits). Hold the **YubiKey 5 NFC** on the phone **10–15 seconds** while it generates a PIV RSA key. Do not remove early.
 
 When finished, you land in the wallet tabs (balance, send, receive, etc.).
 
@@ -137,7 +137,7 @@ When finished, you land in the wallet tabs (balance, send, receive, etc.).
    - Enter **Yubi PIV PIN**, hold the YubiKey on the NFC antenna until unlock completes.
 4. Wallet loads (brief network sync).
 
-Wrong app PIN too many times **wipes the local vault** (phrase is not on the phone—restore only by re-importing your backup words).
+Wrong app PIN too many times **wipes the local vault** (phrase is not on the phone - restore only by re-importing your backup words).
 
 **Send** uses **app PIN only** (no second Yubi tap) while the session is unlocked.
 
@@ -171,12 +171,12 @@ npx tsc --noEmit
 | [docs/THREAT_MODEL.md](./docs/THREAT_MODEL.md) | Security goals and limits |
 | [docs/VERIFY_DOWNLOAD.md](./docs/VERIFY_DOWNLOAD.md) | SHA-256 APK verification |
 
-**Found a security issue?** [Report privately via GitHub Security Advisories](https://github.com/ForrestHODL/Money-belt/security/advisories/new)—not a public issue.
+**Found a security issue?** [Report privately via GitHub Security Advisories](https://github.com/ForrestHODL/Money-belt/security/advisories/new) - not a public issue.
 
 ## Support the project
 
-If Money Belt is useful to you, you can tip or support development on **[coinos.io/moneybelt](https://coinos.io/moneybelt)** (Lightning / on-chain as offered there). Optional—not required to use the wallet.
+If Money Belt is useful to you, you can tip or support development on **[coinos.io/moneybelt](https://coinos.io/moneybelt)** (Lightning / on-chain as offered there). Optional - not required to use the wallet.
 
 ## License
 
-MIT — see [LICENSE](./LICENSE).
+MIT  -  see [LICENSE](./LICENSE).

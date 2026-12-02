@@ -2,4 +2,4 @@ blank_issues_enabled: true
 contact_links:
   - name: Report a security vulnerability
     url: https://github.com/ForrestHODL/Money-belt/security/advisories/new
-    about: Use GitHub private security advisories—do not file public issues for exploitable bugs. See SECURITY.md.
+    about: Use GitHub private security advisories - do not file public issues for exploitable bugs. See SECURITY.md.

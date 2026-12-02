@@ -1,10 +1,10 @@
-# Money Belt — threat model
+# Money Belt  -  threat model
 
-> **Beta / AI-assisted.** This wallet is **pre-release** and not professionally audited. [BETA.md](./BETA.md) — you accept all risk of using it.
+> **Beta / AI-assisted.** This wallet is **pre-release** and not professionally audited. [BETA.md](./BETA.md)  -  you accept all risk of using it.
 
 This document describes what the wallet is designed to protect against, what it deliberately does **not** protect against, and who learns what when you use it. It reflects the **mainnet-only** Android build in this repository (calculator disguise, Mempool backend, optional Tor for `.onion` hosts).
 
-**Audience:** You, when deciding whether this wallet matches your risk tolerance—not a formal security audit.
+**Audience:** You, when deciding whether this wallet matches your risk tolerance - not a formal security audit.
 ---
 
 ## 1. Goals and assumptions
@@ -16,12 +16,12 @@ This document describes what the wallet is designed to protect against, what it 
 | **Plausible deniability on the home screen** | Default surface is a graphing calculator; wallet routes are behind an app PIN. |
 | **Seed not stored in plaintext on disk** | BIP39 phrase encrypted at rest; unwrap requires app PIN and (when enrolled) StrongBox + YubiKey PIV. |
 | **Limit exposure after unlock** | Auto-lock clears the in-memory seed (`wipeDerived`); re-signing requires app PIN while session is live (YubiKey only at vault unlock). |
-| **You choose the chain backend** | Mainnet has **no** public default Mempool URL—balance, history, broadcast, and fees go to **your** configured API. |
+| **You choose the chain backend** | Mainnet has **no** public default Mempool URL - balance, history, broadcast, and fees go to **your** configured API. |
 | **Optional network privacy to your node** | When Tor is on, HTTP to **`.onion`** Mempool URLs uses the in-app Tor client (Android). |
 
 ### Assumptions (if these are false, the model breaks)
 
-- You run a **trustworthy** Mempool (or compatible) instance—or accept what that operator can see.
+- You run a **trustworthy** Mempool (or compatible) instance - or accept what that operator can see.
 - Physical access to an **unlocked** session is out of scope (attacker can sign).
 - Android OS and hardware (Keystore, StrongBox, NFC stack) behave as documented.
 - You **do not** rely on this app for seed backup: there is no in-app “view recovery phrase” flow by design; loss of vault **and** phrase means loss of funds.
@@ -95,8 +95,8 @@ flowchart TB
 |--------|------------|----------------|
 | ISP sees you use Bitcoin | Use **`.onion`** Mempool base URL + Tor on | Cleartext HTTPS to a public hostname reveals interest to DNS/ISP |
 | Malicious Mempool API | You configure URL; connection test in settings | API can lie about balance, censor broadcast, or log all queries |
-| Wrong tx broadcast | App builds and signs locally; API only relays hex | API could return fake success text—verify on your node |
-**What Mempool sees when you use the wallet:** watched addresses (balance/history refresh), UTXO queries, fee estimates, raw tx hex on broadcast, and Tor exit behavior if you use onion **only for onion hosts**—clearnet URLs do not automatically go through Tor even when Tor is enabled.
+| Wrong tx broadcast | App builds and signs locally; API only relays hex | API could return fake success text - verify on your node |
+**What Mempool sees when you use the wallet:** watched addresses (balance/history refresh), UTXO queries, fee estimates, raw tx hex on broadcast, and Tor exit behavior if you use onion **only for onion hosts** - clearnet URLs do not automatically go through Tor even when Tor is enabled.
 
 ### E. Supply chain
 
@@ -111,7 +111,7 @@ flowchart TB
 
 ### 4.1 Calculator disguise
 
-- Unlock path: calculator gesture/PIN → wallet unlock screen—not a obvious “Bitcoin” tab on first paint.
+- Unlock path: calculator gesture/PIN → wallet unlock screen - not a obvious “Bitcoin” tab on first paint.
 - **Does not** encrypt disk, hide traffic, or stop forensics if the wallet is found and unlocked.
 
 ### 4.2 Vault wrapping (enrollment order)
@@ -121,7 +121,7 @@ flowchart TB
 3. Optional **StrongBox** encrypts the PIN-wrap blob.
 4. Optional **YubiKey PIV RSA** encrypts the outer blob (needs PIV PIN + NFC for unwrap).
 
-Unlock inverts the chain. `testingSkip` vaults skipped hardware layers for emulator work—**not** for mainnet money.
+Unlock inverts the chain. `testingSkip` vaults skipped hardware layers for emulator work - **not** for mainnet money.
 
 ### 4.3 Session and memory
 
@@ -155,7 +155,7 @@ Auto-lock: **15 minutes** max unlocked session while the app may stay open; back
 |-------|----------|
 | Change addresses | BIP84 **internal** chain (`m/84'/0'/0'/1/k`) |
 | Address reuse | Receive index advances; gap limit 20 on refresh |
-| Coin selection | Simple largest-first / user coin control—not privacy-focused |
+| Coin selection | Simple largest-first / user coin control - not privacy-focused |
 | Stonewall | Heuristic on-chain privacy; not a protocol with a cooperating receiver |
 | Backend correlation | One Mempool sees all your watched addresses and broadcasts |
 

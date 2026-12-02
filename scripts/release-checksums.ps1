@@ -11,7 +11,7 @@ if (-not $apks) {
 
 $lines = @(
   '# Money Belt beta release APK checksums (SHA-256, lowercase hex)',
-  '# All GitHub releases are pre-release / beta — see docs/BETA.md',
+  '# All GitHub releases are pre-release / beta  -  see docs/BETA.md',
   '# Verify: README "Verify the download"',
   ''
 )

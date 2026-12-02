@@ -1,10 +1,10 @@
 # Verify a beta release APK
 
-> Money Belt releases are **beta / pre-release**. Verifying the hash does not prove the software is safe—only that the file matches what the maintainer published. See [BETA.md](./BETA.md).
+> Money Belt releases are **beta / pre-release**. Verifying the hash does not prove the software is safe - only that the file matches what the maintainer published. See [BETA.md](./BETA.md).
 
 Each [GitHub release](https://github.com/ForrestHODL/Money-belt/releases) (all marked **pre-release**) ships a **SHA-256** hash in the release notes and in [`release/SHA256SUMS`](../release/SHA256SUMS) on `main`.
 
-Compare your downloaded file to the published hash **before** you install. That catches corrupted downloads and trivial file swaps. It does **not** replace code signing—you still trust this repository and the release publisher.
+Compare your downloaded file to the published hash **before** you install. That catches corrupted downloads and trivial file swaps. It does **not** replace code signing - you still trust this repository and the release publisher.
 
 ## v0.1.0-beta.1
 

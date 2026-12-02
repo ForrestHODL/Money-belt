@@ -33,7 +33,7 @@ Help us reproduce and fix quickly:
 - **Platform** (Android version, device, StrongBox / YubiKey if relevant)
 - **Impact** (what an attacker gains, funds at risk, data exposed)
 - **Steps to reproduce** (minimal, ordered)
-- **Proof of concept** (code, logs, screenshots) — avoid live mainnet exploitation beyond what is needed to demonstrate the issue
+- **Proof of concept** (code, logs, screenshots)  -  avoid live mainnet exploitation beyond what is needed to demonstrate the issue
 - Your **preferred credit** name/handle (or request anonymity)
 
 ## What we treat as in scope

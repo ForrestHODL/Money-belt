@@ -1,7 +1,7 @@
 import type { ConfigContext, ExpoConfig } from 'expo/config';
 
 /**
- * Personal build (default): com.graphingcalc.tools — private repo APK.
+ * Personal build (default): com.graphingcalc.tools  -  private repo APK.
  * Money Belt (public OSS): set MONEY_BELT_VARIANT=public → io.moneybelt.wallet (side-by-side).
  */
 const PUBLIC_ANDROID_PACKAGE = 'io.moneybelt.wallet';

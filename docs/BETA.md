@@ -1,8 +1,8 @@
-# Money Belt — beta software notice
+# Money Belt  -  beta software notice
 
 **Read this before you install or hold funds with Money Belt.**
 
-Money Belt is **beta** experimental software. It is **not** audited production wallet software. **You alone** decide whether to use it and **you accept all risk** of loss—including loss of Bitcoin—from bugs, misconfiguration, device compromise, or operator error.
+Money Belt is **beta** experimental software. It is **not** audited production wallet software. **You alone** decide whether to use it and **you accept all risk** of loss - including loss of Bitcoin - from bugs, misconfiguration, device compromise, or operator error.
 
 ## AI-assisted development
 
@@ -31,4 +31,4 @@ All [GitHub releases](https://github.com/ForrestHODL/Money-belt/releases) are **
 
 ## License
 
-MIT license disclaims warranties—see [LICENSE](../LICENSE). This notice restates that in plain language for wallet users.
+MIT license disclaims warranties - see [LICENSE](../LICENSE). This notice restates that in plain language for wallet users.

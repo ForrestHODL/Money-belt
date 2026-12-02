@@ -9,7 +9,7 @@ export function BetaDisclaimerPanel() {
 
   return (
     <Panel style={styles.panel}>
-      <Text style={[styles.title, { color: colors.destructive }]}>Beta — use at your own risk</Text>
+      <Text style={[styles.title, { color: colors.destructive }]}>Beta  -  use at your own risk</Text>
       <Text style={[styles.version, { color: colors.mutedForeground }]}>Money Belt v{APP_VERSION} (pre-release)</Text>
       <Text style={[styles.copy, { color: colors.mutedForeground }]}>{BETA_DISCLOSURE_SHORT}</Text>
       <View style={[styles.chip, { borderColor: colors.border, backgroundColor: colors.secondary }]}>

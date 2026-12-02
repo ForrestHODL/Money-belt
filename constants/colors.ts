@@ -1,5 +1,5 @@
 /**
- * Semantic design tokens — Sparrow Wallet–inspired palette (light gray surfaces,
+ * Semantic design tokens  -  Sparrow Wallet–inspired palette (light gray surfaces,
  * charcoal text, sky-blue primary). Features unchanged; visuals only.
  */
 

@@ -54,7 +54,7 @@ export default function ReceiveScreen() {
         if (!advanced) return;
         await applyReceiveKey(session);
       } catch {
-        // Offline or backend unavailable — keep the locally saved receive index.
+        // Offline or backend unavailable  -  keep the locally saved receive index.
       }
     })();
   }, [applyReceiveKey, session]);

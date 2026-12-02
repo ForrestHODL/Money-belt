@@ -353,7 +353,7 @@ export async function fetchFeeEnvironment(network: BitcoinNetwork): Promise<FeeE
     buckets,
     fastestSatPerVByte: fastest,
     summary: offlineDefaults
-      ? 'Fee API unavailable — using default rates. Pick a custom sat/vB or fix the network URL.'
+      ? 'Fee API unavailable  -  using default rates. Pick a custom sat/vB or fix the network URL.'
       : describeFeeEnvironment(fastest),
   };
 }
