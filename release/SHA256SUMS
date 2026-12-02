@@ -1,5 +1,5 @@
 # Money Belt beta release APK checksums (SHA-256, lowercase hex)
-# All releases are pre-release / beta  -  see docs/BETA.md
+# All shipped versions are beta  -  see docs/BETA.md
 # Verify: README "Verify the download"
 #
 # v0.1.0-beta.1  -  https://github.com/ForrestHODL/Money-belt/releases/tag/v0.1.0-beta.1
@@ -7,3 +7,6 @@ a6df912f5aa60945ef81424b97bea77a9c8df4db42879c18b09ec617d99b3ebb  money-belt-v0.
 #
 # v0.1.0-beta.2  -  https://github.com/ForrestHODL/Money-belt/releases/tag/v0.1.0-beta.2
 cf4b29a9f259dc839767972ee6751acfa03870a9b10add3314bcc4565bb11eae  money-belt-v0.1.0-beta.2.apk
+#
+# v0.1.0-beta.3  -  https://github.com/ForrestHODL/Money-belt/releases/tag/v0.1.0-beta.3
+756cffa68b8e9dc6f659f6832cb8df621f5ac9979926e07f4fbd0fdfcfecdd5b  money-belt-v0.1.0-beta.3.apk

@@ -10,7 +10,7 @@ Compare your downloaded file to the published hash **before** you install. That 
 
 | File | SHA-256 |
 |------|---------|
-| `money-belt-v0.1.0-beta.3.apk` | _(see [release](https://github.com/ForrestHODL/Money-belt/releases/latest) or `release/SHA256SUMS`)_ |
+| `money-belt-v0.1.0-beta.3.apk` | `756cffa68b8e9dc6f659f6832cb8df621f5ac9979926e07f4fbd0fdfcfecdd5b` |
 
 ## v0.1.0-beta.2
 
