@@ -1,9 +1,10 @@
-# Pocket Bitcoin — threat model
+# Money Belt — threat model
+
+> **Beta / AI-assisted.** This wallet is **pre-release** and not professionally audited. [BETA.md](./BETA.md) — you accept all risk of using it.
 
 This document describes what the wallet is designed to protect against, what it deliberately does **not** protect against, and who learns what when you use it. It reflects the **mainnet-only** Android build in this repository (calculator disguise, Mempool backend, optional Tor for `.onion` hosts).
 
 **Audience:** You, when deciding whether this wallet matches your risk tolerance—not a formal security audit.
-
 ---
 
 ## 1. Goals and assumptions

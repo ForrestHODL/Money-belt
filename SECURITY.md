@@ -1,15 +1,16 @@
 # Security policy
 
-Money Belt holds real Bitcoin on Android. If you find a vulnerability in **this repository or official release APKs**, please report it **privately** so users can patch before details are public.
+> **Beta software.** Money Belt is **pre-release**, **AI-assisted**, and **not audited**. Users are responsible for their own security decisions and any loss of funds. See [docs/BETA.md](docs/BETA.md).
+
+Money Belt holds real Bitcoin on Android. If you find a vulnerability in **this repository or official beta release APKs**, please report it **privately** so users can patch before details are public.
 
 ## Supported versions
 
 | Version | Support |
 |---------|---------|
-| [Latest GitHub release](https://github.com/ForrestHODL/Money-belt/releases/latest) | Security fixes when feasible |
-| Older releases | Best effort only; upgrade to latest |
-| Source builds from `main` | Treated as pre-release unless tagged |
-
+| [Latest GitHub **beta** release](https://github.com/ForrestHODL/Money-belt/releases/latest) | Security fixes when feasible (all releases are pre-release) |
+| Older beta tags | Best effort only; upgrade to latest |
+| Source builds from `main` | Unstable; treat as development snapshots |
 Fixes are shipped as **source commits on `main`** and, when applicable, **new release APKs** with updated [`release/SHA256SUMS`](release/SHA256SUMS).
 
 ## How to report (preferred)

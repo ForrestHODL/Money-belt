@@ -274,7 +274,15 @@ if (!found) {
 
 const publicBuild =
   process.env.MONEY_BELT_VARIANT === 'public' || process.env.POCKET_BITCOIN_VARIANT === 'public';
-const apkStem = publicBuild ? 'money-belt' : 'graphing-calculator';
+const appJsonPath = path.join(root, 'app.json');
+const appVersion = (() => {
+  try {
+    return JSON.parse(fs.readFileSync(appJsonPath, 'utf8')).expo?.version || '0.0.0-beta';
+  } catch {
+    return '0.0.0-beta';
+  }
+})();
+const apkStem = publicBuild ? `money-belt-v${appVersion}` : 'graphing-calculator';
 const apkBasename =
   reactNativeArchitectures === 'arm64-v8a'
     ? `${apkStem}.apk`

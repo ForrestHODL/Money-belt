@@ -10,11 +10,15 @@ From the private monorepo root:
 .\scripts\publish-public-github.ps1 -GitHubUser ForrestHODL -RepoName Money-belt
 ```
 
-## Release APK
+## Release APK (beta)
 
-1. `MONEY_BELT_VARIANT=public node scripts/build-apk.js`
-2. `scripts/release-checksums.ps1`
-3. `gh release create` with APK + `release/SHA256SUMS`
+All public releases are **GitHub pre-releases** (`--prerelease`). Version strings must include **beta** (e.g. `0.1.0-beta.2` in `app.json`).
+
+1. Bump `app.json` → `expo.version` and `android.versionCode`.
+2. `MONEY_BELT_VARIANT=public node scripts/build-apk.js` → `dist/money-belt-v{version}.apk`
+3. `scripts/release-checksums.ps1`
+4. `gh release create v{version} --prerelease --title "Money Belt v{version} (BETA)"` with APK + `release/SHA256SUMS`
+5. Release notes must link [docs/BETA.md](./BETA.md) and restate user risk.
 
 See [VERIFY_DOWNLOAD.md](./VERIFY_DOWNLOAD.md).
 

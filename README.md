@@ -1,5 +1,13 @@
 # Money Belt
 
+> ## ⚠️ Beta — you accept all risk
+>
+> **Money Belt is beta, experimental wallet software.** It is **not** audited for production use. Much of the project was developed with **AI-assisted coding**; defects may remain.
+>
+> **By installing, building, or using Money Belt you take full responsibility** for any outcome, including **loss of Bitcoin**. Use only amounts you can afford to lose. Maintain your own offline phrase backup.
+>
+> All GitHub **releases are pre-release / beta** (current: **`v0.1.0-beta.1`**). Full notice: **[docs/BETA.md](docs/BETA.md)**.
+
 Stealth Android **mainnet** Bitcoin wallet: it opens as a graphing calculator. StrongBox + **YubiKey 5 NFC (PIV)** guard the seed on the device. You supply your own [Mempool](https://mempool.space/) API (clearnet or `.onion` + Tor). Money Belt does **not** generate a seed for you—you import a BIP39 phrase you created offline.
 
 **Package id (Money Belt build):** `io.moneybelt.wallet` — can install beside a personal build.
@@ -8,37 +16,37 @@ Stealth Android **mainnet** Bitcoin wallet: it opens as a graphing calculator. S
 
 ## Get the APK
 
-**Latest release:** [v1.0.0](https://github.com/ForrestHODL/Money-belt/releases/tag/v1.0.0)
+**Latest beta release:** [v0.1.0-beta.1](https://github.com/ForrestHODL/Money-belt/releases/tag/v0.1.0-beta.1) (pre-release)
 
-1. Open **[Releases](https://github.com/ForrestHODL/Money-belt/releases)** on GitHub.
-2. Download **`money-belt-v1.0.0.apk`** (arm64).
+1. Open **[Releases](https://github.com/ForrestHODL/Money-belt/releases)** on GitHub (all are **beta**).
+2. Download **`money-belt-v0.1.0-beta.1.apk`** (arm64).
 3. Install:
    - **ADB:** `adb install -r money-belt.apk`
    - **Or** copy to the phone → allow “Install unknown apps” for your file app → open the APK.
 
 The launcher shows **Graphing Calculator**. That is intentional.
 
-**v1.0.0 package name:** the published APK uses Android package `com.graphingcalc.tools`. Building from source with `MONEY_BELT_VARIANT=public` produces `io.moneybelt.wallet` so it can sit beside a personal install. On Windows, native release builds may hit path-length limits—use **WSL/Linux** or CI for `io.moneybelt.wallet` builds.
+**v0.1.0-beta.1 package name:** the published APK uses Android package `com.graphingcalc.tools`. Building from source with `MONEY_BELT_VARIANT=public` produces `io.moneybelt.wallet` so it can sit beside a personal install. On Windows, native release builds may hit path-length limits—use **WSL/Linux** or CI for `io.moneybelt.wallet` builds.
 
 ### Verify the download
 
-Before installing, check **SHA-256** against the value in the [release notes](https://github.com/ForrestHODL/Money-belt/releases/tag/v1.0.0) or [`release/SHA256SUMS`](release/SHA256SUMS):
+Before installing, check **SHA-256** against the value in the [release notes](https://github.com/ForrestHODL/Money-belt/releases/tag/v0.1.0-beta.1) or [`release/SHA256SUMS`](release/SHA256SUMS):
 
 ```text
-money-belt-v1.0.0.apk
+money-belt-v0.1.0-beta.1.apk
 a6df912f5aa60945ef81424b97bea77a9c8df4db42879c18b09ec617d99b3ebb
 ```
 
 **Windows (PowerShell)** after download:
 
 ```powershell
-(Get-FileHash .\money-belt-v1.0.0.apk -Algorithm SHA256).Hash.ToLower()
+(Get-FileHash .\money-belt-v0.1.0-beta.1.apk -Algorithm SHA256).Hash.ToLower()
 ```
 
 **Linux / macOS / WSL:**
 
 ```bash
-sha256sum money-belt-v1.0.0.apk
+sha256sum money-belt-v0.1.0-beta.1.apk
 ```
 
 The hash must match exactly. More detail: [docs/VERIFY_DOWNLOAD.md](docs/VERIFY_DOWNLOAD.md).
@@ -145,6 +153,7 @@ npx tsc --noEmit
 
 | Doc | Purpose |
 |-----|---------|
+| [docs/BETA.md](./docs/BETA.md) | **Beta / AI-assisted / your risk** |
 | [SECURITY.md](./SECURITY.md) | Vulnerability disclosure (private reports) |
 | [docs/THREAT_MODEL.md](./docs/THREAT_MODEL.md) | Security goals and limits |
 | [docs/VERIFY_DOWNLOAD.md](./docs/VERIFY_DOWNLOAD.md) | SHA-256 APK verification |

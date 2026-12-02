@@ -1,19 +1,20 @@
-# Verify a release APK
+# Verify a beta release APK
 
-Each [GitHub release](https://github.com/ForrestHODL/Money-belt/releases) ships a **SHA-256** hash in the release notes and in [`release/SHA256SUMS`](../release/SHA256SUMS) on `main`.
+> Money Belt releases are **beta / pre-release**. Verifying the hash does not prove the software is safe—only that the file matches what the maintainer published. See [BETA.md](./BETA.md).
+
+Each [GitHub release](https://github.com/ForrestHODL/Money-belt/releases) (all marked **pre-release**) ships a **SHA-256** hash in the release notes and in [`release/SHA256SUMS`](../release/SHA256SUMS) on `main`.
 
 Compare your downloaded file to the published hash **before** you install. That catches corrupted downloads and trivial file swaps. It does **not** replace code signing—you still trust this repository and the release publisher.
 
-## v1.0.0
+## v0.1.0-beta.1
 
 | File | SHA-256 |
 |------|---------|
-| `money-belt-v1.0.0.apk` | `a6df912f5aa60945ef81424b97bea77a9c8df4db42879c18b09ec617d99b3ebb` |
-
+| `money-belt-v0.1.0-beta.1.apk` | `a6df912f5aa60945ef81424b97bea77a9c8df4db42879c18b09ec617d99b3ebb` |
 ## Windows (PowerShell)
 
 ```powershell
-(Get-FileHash .\money-belt-v1.0.0.apk -Algorithm SHA256).Hash.ToLower()
+(Get-FileHash .\money-belt-v0.1.0-beta.1.apk -Algorithm SHA256).Hash.ToLower()
 ```
 
 The output must match the table above exactly.
@@ -21,7 +22,7 @@ The output must match the table above exactly.
 ## Linux / macOS / WSL
 
 ```bash
-sha256sum money-belt-v1.0.0.apk
+sha256sum money-belt-v0.1.0-beta.1.apk
 ```
 
 Or, from a clone of this repo:
@@ -36,7 +37,7 @@ sha256sum -c SHA256SUMS
 ## Android (Termux)
 
 ```bash
-sha256sum ~/storage/downloads/money-belt-v1.0.0.apk
+sha256sum ~/storage/downloads/money-belt-v0.1.0-beta.1.apk
 ```
 
 ## Maintainers

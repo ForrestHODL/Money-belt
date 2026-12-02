@@ -1,4 +1,4 @@
-param(
+﻿param(
   [string]$DistDir = (Join-Path $PSScriptRoot '..\dist'),
   [string]$OutFile = (Join-Path $PSScriptRoot '..\release\SHA256SUMS')
 )
@@ -10,7 +10,8 @@ if (-not $apks) {
 }
 
 $lines = @(
-  '# Money Belt release APK checksums (SHA-256, lowercase hex)',
+  '# Money Belt beta release APK checksums (SHA-256, lowercase hex)',
+  '# All GitHub releases are pre-release / beta — see docs/BETA.md',
   '# Verify: README "Verify the download"',
   ''
 )
