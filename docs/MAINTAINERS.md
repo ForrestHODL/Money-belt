@@ -12,12 +12,12 @@ From the private monorepo root:
 
 ## Release APK (beta)
 
-All public releases are **GitHub pre-releases** (`--prerelease`). Version strings must include **beta** (e.g. `0.1.0-beta.2` in `app.json`).
+Version strings must include **beta** (e.g. `0.1.0-beta.2` in `app.json`). Use a normal GitHub **Latest** release (do **not** pass `--prerelease`) so the APK shows on the repo homepage; beta status stays in the title, tag, and [BETA.md](./BETA.md).
 
 1. Bump `app.json` → `expo.version` and `android.versionCode`.
 2. `MONEY_BELT_VARIANT=public node scripts/build-apk.js` → `dist/money-belt-v{version}.apk`
 3. `scripts/release-checksums.ps1`
-4. `gh release create v{version} --prerelease --title "Money Belt v{version} (BETA)"` with APK + `release/SHA256SUMS`
+4. `gh release create v{version} --latest --title "Money Belt v{version} (BETA)"` with APK + `release/SHA256SUMS`
 5. Release notes must link [docs/BETA.md](./BETA.md) and restate user risk.
 
 See [VERIFY_DOWNLOAD.md](./VERIFY_DOWNLOAD.md).

@@ -6,7 +6,7 @@
 >
 > **By installing, building, or using Money Belt you take full responsibility** for any outcome, including **loss of Bitcoin**. Use only amounts you can afford to lose. Maintain your own offline phrase backup.
 >
-> All GitHub **releases are pre-release / beta** (current: **`v0.1.0-beta.1`**). Full notice: **[docs/BETA.md](docs/BETA.md)**.
+> All shipped versions are **beta** (current: **`v0.1.0-beta.1`**). Full notice: **[docs/BETA.md](docs/BETA.md)**.
 
 Stealth Android **mainnet** Bitcoin wallet: it opens as a graphing calculator. StrongBox + **YubiKey 5 NFC (PIV)** guard the seed on the device. You supply your own [Mempool](https://mempool.space/) API (clearnet or `.onion` + Tor). Money Belt does **not** generate a seed for you - you import a BIP39 phrase you created offline.
 
@@ -29,9 +29,9 @@ The launcher name is **Graphing Calculator**. Wallet flows open only after your 
 
 ## Get the APK
 
-**Latest beta release:** [v0.1.0-beta.1](https://github.com/ForrestHODL/Money-belt/releases/tag/v0.1.0-beta.1) (pre-release)
+**Latest release:** [v0.1.0-beta.1](https://github.com/ForrestHODL/Money-belt/releases/latest) (beta software)
 
-1. Open **[Releases](https://github.com/ForrestHODL/Money-belt/releases)** on GitHub (all are **beta**).
+1. Open **[Releases](https://github.com/ForrestHODL/Money-belt/releases/latest)** on GitHub, or use the **Releases** link on the repo homepage.
 2. Download **`money-belt-v0.1.0-beta.1.apk`** (arm64).
 3. Install:
    - **ADB:** `adb install -r money-belt.apk`

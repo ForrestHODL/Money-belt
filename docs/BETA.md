@@ -27,7 +27,7 @@ Much of this codebase was written or refactored with **AI coding tools** (e.g. L
 
 ## Releases
 
-All [GitHub releases](https://github.com/ForrestHODL/Money-belt/releases) are **pre-release / beta** until this notice is removed and the project explicitly announces a stable channel. Version tags use **`-beta`** semantics (e.g. `v0.1.0-beta.1`).
+All [GitHub releases](https://github.com/ForrestHODL/Money-belt/releases) ship **beta** software until this notice is removed and the project explicitly announces a stable channel. Version tags use **`-beta`** semantics (e.g. `v0.1.0-beta.1`).
 
 ## License
 

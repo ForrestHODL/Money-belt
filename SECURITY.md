@@ -8,7 +8,7 @@ Money Belt holds real Bitcoin on Android. If you find a vulnerability in **this 
 
 | Version | Support |
 |---------|---------|
-| [Latest GitHub **beta** release](https://github.com/ForrestHODL/Money-belt/releases/latest) | Security fixes when feasible (all releases are pre-release) |
+| [Latest GitHub release](https://github.com/ForrestHODL/Money-belt/releases/latest) | Security fixes when feasible (beta version tags) |
 | Older beta tags | Best effort only; upgrade to latest |
 | Source builds from `main` | Unstable; treat as development snapshots |
 Fixes are shipped as **source commits on `main`** and, when applicable, **new release APKs** with updated [`release/SHA256SUMS`](release/SHA256SUMS).
