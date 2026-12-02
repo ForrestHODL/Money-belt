@@ -109,6 +109,8 @@ function patchWindowsAppCmakeNinja(androidDir, abi) {
     next = next.replaceAll('C_/M/w/node_modules', 'C_/n');
     next = next.replaceAll('C$:/M/w/node_modules', 'C$:/n');
     next = next.replaceAll('C_/n/react-native-gesture-handler', 'C_/g1');
+    next = next.replaceAll('C_/g1/common', 'C_/g1/c');
+    next = next.replaceAll('C_/g1/shared', 'C_/g1/h');
     next = next.replaceAll('C_/n/react-native-keyboard-controller', 'C_/k1');
     next = next.replaceAll('C_/n/react-native-reanimated', 'C_/r1');
     next = next.replaceAll('C_/n/react-native-safe-area-context', 'C_/s1');
@@ -270,10 +272,13 @@ if (!found) {
   process.exit(1);
 }
 
+const publicBuild =
+  process.env.MONEY_BELT_VARIANT === 'public' || process.env.POCKET_BITCOIN_VARIANT === 'public';
+const apkStem = publicBuild ? 'money-belt' : 'graphing-calculator';
 const apkBasename =
   reactNativeArchitectures === 'arm64-v8a'
-    ? 'graphing-calculator.apk'
-    : `graphing-calculator-${reactNativeArchitectures.replace(/,/g, '-')}.apk`;
+    ? `${apkStem}.apk`
+    : `${apkStem}-${reactNativeArchitectures.replace(/,/g, '-')}.apk`;
 const destination = path.join(distDir, apkBasename);
 fs.copyFileSync(found, destination);
 console.log(`APK ready: ${destination}`);
