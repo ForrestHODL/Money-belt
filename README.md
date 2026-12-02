@@ -12,6 +12,14 @@ Stealth Android **mainnet** Bitcoin wallet: it opens as a graphing calculator. S
 
 **Package id (Money Belt build):** `io.moneybelt.wallet`  -  can install beside a personal build.
 
+## Video tutorial
+
+GitHub cannot play inline video in the README; click the thumbnail to open the tutorial on YouTube.
+
+[![Money Belt tutorial](https://img.youtube.com/vi/mhGb63W9YQc/hqdefault.jpg)](https://youtu.be/mhGb63W9YQc)
+
+**Watch:** [https://youtu.be/mhGb63W9YQc](https://youtu.be/mhGb63W9YQc)
+
 ## Screenshots
 
 The launcher name is **Graphing Calculator**. Wallet flows open only after your app PIN (from the calculator) and, when enrolled, **YubiKey NFC + PIV PIN**.
