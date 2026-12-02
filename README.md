@@ -12,6 +12,19 @@ Stealth Android **mainnet** Bitcoin wallet: it opens as a graphing calculator. S
 
 **Package id (Money Belt build):** `io.moneybelt.wallet` — can install beside a personal build.
 
+## Screenshots
+
+The launcher name is **Graphing Calculator**. Wallet flows open only after your app PIN (from the calculator) and, when enrolled, **YubiKey NFC + PIV PIN**.
+
+| | |
+|:---:|:---:|
+| **Calculator disguise (home screen)** | **App drawer** — looks like a normal calculator app |
+| ![TI-84 style calculator front](docs/screenshots/01-calculator-disguise.png) | ![Graphing Calculator in the launcher](docs/screenshots/05-launcher-app-drawer.png) |
+| **YubiKey unlock** (StrongBox + PIV) | **Startup** — Tor optional for `.onion` Mempool |
+| ![Hold YubiKey to finish unlock](docs/screenshots/02-yubikey-unlock.png) | ![Network setup / Tor ready](docs/screenshots/03-network-setup-tor.png) |
+| **Receive** — native segwit, labels, QR | |
+| ![Receive bitcoin with QR and bc1 address](docs/screenshots/04-receive-bitcoin.png) | |
+
 ---
 
 ## Get the APK
