@@ -48,3 +48,10 @@ yarn-error.*
 
 # IDE
 .cursor/
+
+# Replit / local artifacts
+.replit-artifact/
+*.bak
+
+# Local build output (release binaries go on GitHub Releases only)
+dist/

@@ -141,9 +141,12 @@ npx expo start
 npx tsc --noEmit
 ```
 
-## Security
+## Documentation
 
-See [docs/THREAT_MODEL.md](./docs/THREAT_MODEL.md).
+| Doc | Purpose |
+|-----|---------|
+| [docs/THREAT_MODEL.md](./docs/THREAT_MODEL.md) | Security goals and limits |
+| [docs/VERIFY_DOWNLOAD.md](./docs/VERIFY_DOWNLOAD.md) | SHA-256 APK verification |
 
 ## License
 

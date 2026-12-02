@@ -39,7 +39,6 @@ flowchart TB
   end
   Yubi[YubiKey 5 NFC PIV]
   Net[Mempool API - HTTPS or onion]
-  PJ[Payjoin receiver HTTPS]
   Tor[Tor network optional]
 
   UI --> MEM
@@ -48,8 +47,6 @@ flowchart TB
   VAULT --> Yubi
   MEM --> Net
   Net --> Tor
-  MEM --> PJ
-  PJ --> Tor
 ```
 
 | Asset | Where it lives | Protected by |
@@ -60,7 +57,7 @@ flowchart TB
 | Payment metadata (addresses, txs, UTXOs) | Fetched from Mempool; shown in UI | TLS or Tor; **not** hidden from the backend |
 | App PIN / PIV PIN | Typed by user; not stored | User memory; PIN gates KEK unwrap |
 
-**Trust boundaries:** anything past the Mempool HTTP API, Payjoin `pj=` endpoint, or Android OS is **outside** the wallet’s control.
+**Trust boundaries:** anything past the Mempool HTTP API or Android OS is **outside** the wallet’s control.
 
 ---
 
@@ -98,9 +95,6 @@ flowchart TB
 | ISP sees you use Bitcoin | Use **`.onion`** Mempool base URL + Tor on | Cleartext HTTPS to a public hostname reveals interest to DNS/ISP |
 | Malicious Mempool API | You configure URL; connection test in settings | API can lie about balance, censor broadcast, or log all queries |
 | Wrong tx broadcast | App builds and signs locally; API only relays hex | API could return fake success text—verify on your node |
-| Payjoin malicious receiver | BIP78 validation (inputs, fee, sequences); fallback broadcast original | Sophisticated proposals; v2/OHTTP not implemented |
-| Payjoin endpoint learns IP | Tor only if endpoint is `.onion` | Clearnet `pj=` URLs see client IP unless proxied elsewhere |
-
 **What Mempool sees when you use the wallet:** watched addresses (balance/history refresh), UTXO queries, fee estimates, raw tx hex on broadcast, and Tor exit behavior if you use onion **only for onion hosts**—clearnet URLs do not automatically go through Tor even when Tor is enabled.
 
 ### E. Supply chain
@@ -142,13 +136,10 @@ Auto-lock: **15 minutes** max unlocked session while the app may stay open; back
 - Errors are surfaced without dumping raw HTML where possible.
 - **RBF:** sends default to `nSequence = 0xfffffffd` (BIP125 opt-in); fee bump is **not** implemented in-app.
 
-### 4.5 Payjoin (BIP78 v1 sender)
+### 4.5 Stonewall (optional send)
 
-- Triggered by BIP21 `pj=` (e.g. QR scan).
-- Posts a signed, finalized original PSBT; validates proposal; signs sender inputs; broadcasts.
-- On server/validation failure, broadcasts the **original** payment so funds are not stuck—receiver may still learn payment metadata on that tx.
-
-**Not in scope:** SatoshiPortal-style Payjoin v2, OHTTP directory, or in-app receiver role.
+- User-selected privacy send: multiple inputs and an equal output back to the wallet.
+- Higher fees and balance requirements; does not hide payment from your Mempool backend.
 
 ### 4.6 Tor
 
@@ -164,7 +155,7 @@ Auto-lock: **15 minutes** max unlocked session while the app may stay open; back
 | Change addresses | BIP84 **internal** chain (`m/84'/0'/0'/1/k`) |
 | Address reuse | Receive index advances; gap limit 20 on refresh |
 | Coin selection | Simple largest-first / user coin control—not privacy-focused |
-| Payjoin | Improves input ownership graph when receiver cooperates |
+| Stonewall | Heuristic on-chain privacy; not a protocol with a cooperating receiver |
 | Backend correlation | One Mempool sees all your watched addresses and broadcasts |
 
 ---
@@ -180,7 +171,7 @@ The following are **not** promised by this wallet today:
 - Biometric unlock
 - iOS
 - Protection against **rooted** device with live unlocked session
-- Full Payjoin ecosystem parity with [SatoshiPortal/payjoin](https://github.com/SatoshiPortal/payjoin) (server + WASM + cyphernode)
+- Payjoin (BIP78) sender or receiver
 - In-app RBF fee bump UI (sequences may allow external bump)
 
 ---
@@ -191,7 +182,7 @@ Use this as a quick self-check before holding real value:
 
 1. Enrolled with **StrongBox + YubiKey** (not skip flags) on a physical device.
 2. **Mempool URL** set and connection test passes; prefer **your** `.onion` + Tor on.
-3. **Phrase** written offline; understand wipe after 10 bad PINs.
+3. **Phrase** written offline; understand wipe after 8 wrong app PINs.
 4. **Auto-lock** set to a delay you accept.
 5. Dry run: receive → refresh → send → confirm activity.
 6. APK built and signed by you; sideload from a known path.
@@ -204,4 +195,4 @@ Use this as a quick self-check before holding real value:
 |------|--------|
 | 2025-11-15 | Initial threat model for mainnet pocket-bitcoin (Phase 5 doc only). |
 
-Update this file when vault layout, Tor rules, or Payjoin behavior changes materially.
+Update this file when vault layout, Tor rules, or send privacy behavior changes materially.
