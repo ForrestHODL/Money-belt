@@ -20,6 +20,29 @@ The launcher shows **Graphing Calculator**. That is intentional.
 
 **v1.0.0 package name:** the published APK uses Android package `com.graphingcalc.tools`. Building from source with `MONEY_BELT_VARIANT=public` produces `io.moneybelt.wallet` so it can sit beside a personal install. On Windows, native release builds may hit path-length limits—use **WSL/Linux** or CI for `io.moneybelt.wallet` builds.
 
+### Verify the download
+
+Before installing, check **SHA-256** against the value in the [release notes](https://github.com/ForrestHODL/Money-belt/releases/tag/v1.0.0) or [`release/SHA256SUMS`](release/SHA256SUMS):
+
+```text
+money-belt-v1.0.0.apk
+a6df912f5aa60945ef81424b97bea77a9c8df4db42879c18b09ec617d99b3ebb
+```
+
+**Windows (PowerShell)** after download:
+
+```powershell
+(Get-FileHash .\money-belt-v1.0.0.apk -Algorithm SHA256).Hash.ToLower()
+```
+
+**Linux / macOS / WSL:**
+
+```bash
+sha256sum money-belt-v1.0.0.apk
+```
+
+The hash must match exactly. More detail: [docs/VERIFY_DOWNLOAD.md](docs/VERIFY_DOWNLOAD.md).
+
 ---
 
 ## Before you start (hardware & backend)
