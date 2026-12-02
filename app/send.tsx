@@ -7,6 +7,8 @@ import { AmountUnitToggle, type AmountUnit } from '@/components/AmountUnitToggle
 import { SendCoinControl } from '@/components/SendCoinControl';
 import { SendFeePanel } from '@/components/SendFeePanel';
 import { SendReviewPanel } from '@/components/SendReviewPanel';
+import { SendSuccessPanel, type SendSuccessInfo } from '@/components/SendSuccessPanel';
+import * as Clipboard from 'expo-clipboard';
 import { useWallet } from '@/context/WalletContext';
 import { useColors } from '@/hooks/useColors';
 import {
@@ -62,6 +64,8 @@ export default function SendScreen() {
   const [review, setReview] = useState<SendReviewSnapshot | null>(null);
   const [enableRbf, setEnableRbf] = useState(true);
   const [optimization, setOptimization] = useState<PaymentOptimization>('efficiency');
+  const [sendSuccess, setSendSuccess] = useState<SendSuccessInfo | null>(null);
+  const [confirmBusyLabel, setConfirmBusyLabel] = useState<string | null>(null);
 
   const loadScanBounds = useCallback(async () => {
     if (!session) {
@@ -206,38 +210,59 @@ export default function SendScreen() {
     }
   }
 
+  function resetSendForm() {
+    setSendSuccess(null);
+    setReview(null);
+    setTo('');
+    setAmount('');
+    setAppPin('');
+    setMessage(null);
+    setConfirmBusyLabel(null);
+    clearCoinSelection();
+  }
+
   async function confirmSend() {
     if (!session || !review) return;
     if (appPin.length < 6) {
       setMessage('Enter your app PIN to sign.');
       return;
     }
+    const reviewSnapshot = review;
     setBusy(true);
-    setMessage('Checking app PIN and signing…');
+    setMessage(null);
     try {
+      setConfirmBusyLabel('Verifying PIN…');
       await verifySpendPin(appPin);
-      const stonewallIndex = review.stonewall ? await allocateChangeIndex(session.network) : undefined;
-      const changeIndex = review.plan.change > 0 ? await allocateChangeIndex(session.network) : undefined;
+      setConfirmBusyLabel('Signing…');
+      const stonewallIndex = reviewSnapshot.stonewall ? await allocateChangeIndex(session.network) : undefined;
+      const changeIndex = reviewSnapshot.plan.change > 0 ? await allocateChangeIndex(session.network) : undefined;
       const raw = await buildAndSignPayment({
         wallet: session,
-        to: review.to,
-        amountSats: review.amountSats,
-        plan: review.plan,
+        to: reviewSnapshot.to,
+        amountSats: reviewSnapshot.amountSats,
+        plan: reviewSnapshot.plan,
         changeIndex,
         stonewallDecoyIndex: stonewallIndex,
-        enableRbf: review.enableRbf,
+        enableRbf: reviewSnapshot.enableRbf,
       });
+      setConfirmBusyLabel('Broadcasting…');
       const txid = await broadcastTx(session.network, raw);
-      const statusMessage = review.stonewall ? `Stonewall broadcast ${txid}` : `Broadcast ${txid}`;
-      await refresh();
-      setMessage(statusMessage);
-      setAppPin('');
+      setSendSuccess({
+        txid,
+        to: reviewSnapshot.to,
+        amountSats: reviewSnapshot.amountSats,
+        feeSats: reviewSnapshot.feeSats,
+        stonewall: Boolean(reviewSnapshot.stonewall),
+      });
       setReview(null);
+      setAppPin('');
       clearCoinSelection();
+      void refresh({ force: true });
     } catch (error) {
       setMessage(formatChainHttpError(error));
     } finally {
       setBusy(false);
+      setConfirmBusyLabel(null);
     }
   }
 
@@ -270,6 +295,36 @@ export default function SendScreen() {
       setScanLocked(false);
       setMessage(error instanceof Error ? error.message : 'Could not read that QR code.');
     }
+  }
+
+  if (sendSuccess) {
+    return (
+      <Page>
+        <BackHeader title="Send bitcoin" onBack={() => resetSendForm()} />
+        <SendSuccessPanel
+          success={sendSuccess}
+          coinLabel={coin}
+          amountUnit={amountUnit}
+          onCopyTxid={() => {
+            void Clipboard.setStringAsync(sendSuccess.txid);
+            setMessage('Transaction ID copied');
+          }}
+          onViewActivity={() => {
+            resetSendForm();
+            router.push('/(tabs)/activity');
+          }}
+          onDone={() => {
+            resetSendForm();
+            router.back();
+          }}
+        />
+        {message ? (
+          <Panel style={[styles.messagePanel, { borderColor: colors.border, backgroundColor: colors.secondary }]}>
+            <Text style={[styles.messageText, { color: colors.foreground }]}>{message}</Text>
+          </Panel>
+        ) : null}
+      </Page>
+    );
   }
 
   if (!session) {
@@ -406,6 +461,7 @@ export default function SendScreen() {
           coinLabel={coin}
           amountUnit={amountUnit}
           busy={busy}
+          busyLabel={confirmBusyLabel ?? undefined}
           pinReady={appPin.length >= 6}
           onConfirm={() => void confirmSend()}
           onBack={() => {

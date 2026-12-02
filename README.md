@@ -6,7 +6,7 @@
 >
 > **By installing, building, or using Money Belt you take full responsibility** for any outcome, including **loss of Bitcoin**. Use only amounts you can afford to lose. Maintain your own offline phrase backup.
 >
-> All shipped versions are **beta** (current: **`v0.1.0-beta.2`**). Full notice: **[docs/BETA.md](docs/BETA.md)**.
+> All shipped versions are **beta** (current: **`v0.1.0-beta.3`**). Full notice: **[docs/BETA.md](docs/BETA.md)**.
 
 Stealth Android **mainnet** Bitcoin wallet: it opens as a graphing calculator. StrongBox + **YubiKey 5 NFC (PIV)** guard the seed on the device. You supply your own [Mempool](https://mempool.space/) API (clearnet or `.onion` + Tor). Money Belt does **not** generate a seed for you - you import a BIP39 phrase you created offline.
 
@@ -29,32 +29,32 @@ The launcher name is **Graphing Calculator**. Wallet flows open only after your 
 
 ## Get the APK
 
-**Latest release:** [v0.1.0-beta.2](https://github.com/ForrestHODL/Money-belt/releases/latest) (beta software)
+**Latest release:** [v0.1.0-beta.3](https://github.com/ForrestHODL/Money-belt/releases/latest) (beta software)
 
 1. Open **[Releases](https://github.com/ForrestHODL/Money-belt/releases/latest)** on GitHub, or use the **Releases** link on the repo homepage.
-2. Download **`money-belt-v0.1.0-beta.2.apk`** (arm64).
+2. Download **`money-belt-v0.1.0-beta.3.apk`** (arm64).
 3. Install:
    - **ADB:** `adb install -r money-belt.apk`
    - **Or** copy to the phone → allow “Install unknown apps” for your file app → open the APK.
 
 The launcher shows **Graphing Calculator**. That is intentional.
 
-**v0.1.0-beta.2 package name:** the published APK uses Android package `com.graphingcalc.tools`. Building from source with `MONEY_BELT_VARIANT=public` produces `io.moneybelt.wallet` so it can sit beside a personal install. On Windows, native release builds may hit path-length limits - use **WSL/Linux** or CI for `io.moneybelt.wallet` builds.
+**v0.1.0-beta.3 package name:** the published APK uses Android package `com.graphingcalc.tools`. Building from source with `MONEY_BELT_VARIANT=public` produces `io.moneybelt.wallet` so it can sit beside a personal install. On Windows, native release builds may hit path-length limits - use **WSL/Linux** or CI for `io.moneybelt.wallet` builds.
 
 ### Verify the download
 
-Before installing, check **SHA-256** against the value in the [release notes](https://github.com/ForrestHODL/Money-belt/releases/tag/v0.1.0-beta.2) or [`release/SHA256SUMS`](release/SHA256SUMS).
+Before installing, check **SHA-256** against the value in the [release notes](https://github.com/ForrestHODL/Money-belt/releases/tag/v0.1.0-beta.3) or [`release/SHA256SUMS`](release/SHA256SUMS).
 
 **Windows (PowerShell)** after download:
 
 ```powershell
-(Get-FileHash .\money-belt-v0.1.0-beta.2.apk -Algorithm SHA256).Hash.ToLower()
+(Get-FileHash .\money-belt-v0.1.0-beta.3.apk -Algorithm SHA256).Hash.ToLower()
 ```
 
 **Linux / macOS / WSL:**
 
 ```bash
-sha256sum money-belt-v0.1.0-beta.2.apk
+sha256sum money-belt-v0.1.0-beta.3.apk
 ```
 
 The hash must match exactly. More detail: [docs/VERIFY_DOWNLOAD.md](docs/VERIFY_DOWNLOAD.md).

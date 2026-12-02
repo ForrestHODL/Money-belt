@@ -10,6 +10,7 @@ type Props = {
   coinLabel: string;
   amountUnit: BalanceFormatUnit;
   busy?: boolean;
+  busyLabel?: string;
   pinReady?: boolean;
   onConfirm: () => void;
   onBack: () => void;
@@ -20,6 +21,7 @@ export function SendReviewPanel({
   coinLabel,
   amountUnit,
   busy,
+  busyLabel,
   pinReady = true,
   onConfirm,
   onBack,
@@ -69,7 +71,7 @@ export function SendReviewPanel({
     <View style={styles.actions}>
       <ActionButton title="Back" icon="arrow-left" tone="secondary" onPress={onBack} disabled={busy} />
       <ActionButton
-        title={busy ? 'Signing…' : 'Sign with app PIN'}
+        title={busy ? (busyLabel ?? 'Signing…') : 'Confirm send'}
         icon="arrow-up-right"
         onPress={onConfirm}
         disabled={busy || !pinReady}

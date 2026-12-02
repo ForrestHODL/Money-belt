@@ -2,9 +2,7 @@ import React, { useCallback } from 'react';
 import { useFocusEffect, useRouter } from 'expo-router';
 import { Feather } from '@expo/vector-icons';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { BetaDisclaimerPanel } from '@/components/BetaDisclaimerPanel';
 import { MainnetBackendBanner } from '@/components/MainnetBackendBanner';
-import { IS_BETA_BUILD } from '@/constants/buildInfo';
 import { ActionButton, Eyebrow, Page, Panel, Wordmark } from '@/components/WalletUI';
 import { useWallet } from '@/context/WalletContext';
 import { useColors } from '@/hooks/useColors';
@@ -49,7 +47,6 @@ export default function WalletHomeScreen() {
   return (
     <Page>
       <Wordmark subtitle="Unlocked session" network={session.network} />
-      {IS_BETA_BUILD ? <BetaDisclaimerPanel /> : null}
       <MainnetBackendBanner />
       <Panel style={styles.heroPanel}>
         <View style={styles.heroTop}>

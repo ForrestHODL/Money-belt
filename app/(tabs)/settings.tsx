@@ -8,9 +8,6 @@ import { SecuritySettingsSection } from '@/components/settings/SecuritySettingsS
 import { useWallet } from '@/context/WalletContext';
 import { useColors } from '@/hooks/useColors';
 import { AmountUnitToggle } from '@/components/AmountUnitToggle';
-import { BetaDisclaimerPanel } from '@/components/BetaDisclaimerPanel';
-import { IS_BETA_BUILD } from '@/constants/buildInfo';
-
 import { AUTO_LOCK_OPTIONS, UNLOCKED_SESSION_MAX_MS } from '@/services/autoLock';
 
 export default function SettingsScreen() {
@@ -30,7 +27,6 @@ export default function SettingsScreen() {
   return (
     <Page>
       <Wordmark subtitle="Preferences" network={network} />
-      {IS_BETA_BUILD ? <BetaDisclaimerPanel /> : null}
       <View style={styles.heading}>
         <Eyebrow>Settings</Eyebrow>
         <Text style={[styles.title, { color: colors.foreground }]}>Wallet settings</Text>
