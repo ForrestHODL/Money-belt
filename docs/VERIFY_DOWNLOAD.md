@@ -6,18 +6,25 @@ Each [GitHub release](https://github.com/ForrestHODL/Money-belt/releases) (beta 
 
 Compare your downloaded file to the published hash **before** you install. That catches corrupted downloads and trivial file swaps. It does **not** replace code signing - you still trust this repository and the release publisher.
 
+## v0.1.0-beta.2 (current)
+
+| File | SHA-256 |
+|------|---------|
+| `money-belt-v0.1.0-beta.2.apk` | `cf4b29a9f259dc839767972ee6751acfa03870a9b10add3314bcc4565bb11eae` |
+
 ## v0.1.0-beta.1
 
 | File | SHA-256 |
 |------|---------|
 | `money-belt-v0.1.0-beta.1.apk` | `a6df912f5aa60945ef81424b97bea77a9c8df4db42879c18b09ec617d99b3ebb` |
+
 ## Windows (PowerShell)
 
 ```powershell
-(Get-FileHash .\money-belt-v0.1.0-beta.1.apk -Algorithm SHA256).Hash.ToLower()
+(Get-FileHash .\money-belt-v0.1.0-beta.2.apk -Algorithm SHA256).Hash.ToLower()
 ```
 
-The output must match the table above exactly.
+The output must match the table for your downloaded version exactly.
 
 ## Linux / macOS / WSL
 

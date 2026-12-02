@@ -6,12 +6,13 @@ import { ActionButton, Eyebrow, Wordmark } from '@/components/WalletUI';
 import { useWallet } from '@/context/WalletContext';
 import { useColors } from '@/hooks/useColors';
 import { prepareTorAfterUnlock } from '@/services/torStartup';
+import { syncMempoolAfterUnlock } from '@/services/walletBootSync';
 
 export default function WalletBootScreen() {
   const colors = useColors();
   const router = useRouter();
   const insets = useSafeAreaInsets();
-  const { session } = useWallet();
+  const { session, refresh, completeBootSync } = useWallet();
   const [status, setStatus] = useState('Preparing wallet…');
   const [errorLine, setErrorLine] = useState<string | null>(null);
   const entered = useRef(false);
@@ -19,6 +20,7 @@ export default function WalletBootScreen() {
   function openWallet() {
     if (entered.current) return;
     entered.current = true;
+    completeBootSync();
     router.replace('/(tabs)');
   }
 
@@ -40,10 +42,20 @@ export default function WalletBootScreen() {
           setErrorLine(
             err instanceof Error ? err.message : 'Tor could not start. HTTPS backends still work.',
           );
-          setStatus('Opening wallet without Tor…');
-          await new Promise((resolve) => setTimeout(resolve, 1200));
+          setStatus('Tor failed. Trying Mempool on clearnet…');
         }
       }
+
+      if (cancelled) return;
+
+      const sync = await syncMempoolAfterUnlock((message) => {
+        if (!cancelled) setStatus(message);
+      }, refresh);
+
+      if (!cancelled && !sync.ok && sync.error) {
+        setErrorLine(sync.error);
+      }
+
       if (!cancelled) {
         openWallet();
       }
@@ -52,7 +64,7 @@ export default function WalletBootScreen() {
     return () => {
       cancelled = true;
     };
-  }, [router, session]);
+  }, [completeBootSync, refresh, router, session]);
 
   const network = session?.network ?? 'mainnet';
 
@@ -78,10 +90,15 @@ export default function WalletBootScreen() {
             <Text style={[styles.copy, { color: colors.destructive }]}>{errorLine}</Text>
           ) : null}
           <Text style={[styles.hint, { color: colors.mutedForeground }]}>
-            Offline setup skips Tor. A .onion Mempool URL starts it. You can open the wallet either way.
+            Mempool is tested on every unlock so balance and send work as soon as the wallet opens.
           </Text>
           <View style={styles.offline}>
-            <ActionButton title="Continue offline" icon="wifi-off" tone="secondary" onPress={openWallet} />
+            <ActionButton
+              title="Skip sync and open wallet"
+              icon="wifi-off"
+              tone="secondary"
+              onPress={openWallet}
+            />
           </View>
         </View>
       </View>

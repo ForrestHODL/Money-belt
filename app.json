@@ -2,7 +2,7 @@
   "expo": {
     "name": "Graphing Calculator",
     "slug": "graphing-calculator",
-    "version": "0.1.0-beta.1",
+    "version": "0.1.0-beta.2",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "userInterfaceStyle": "automatic",
@@ -16,7 +16,7 @@
     },
     "android": {
       "package": "com.graphingcalc.tools",
-      "versionCode": 2,
+      "versionCode": 3,
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/icon.png",
         "backgroundColor": "#1a1a1a"

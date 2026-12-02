@@ -83,8 +83,9 @@ type WalletContextValue = {
   setEnrollmentPin: (pin: string | null) => void;
   calculatorUnlockPin: string | null;
   setCalculatorUnlockPin: (pin: string | null) => void;
-  refresh: () => Promise<void>;
+  refresh: (options?: { force?: boolean }) => Promise<void>;
   wipeLocal: () => Promise<void>;
+  completeBootSync: () => void;
 };
 
 const WalletContext = createContext<WalletContextValue | null>(null);
@@ -116,11 +117,13 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
   const vaultRef = useRef<VaultRecord | null>(null);
   const spendPinVerifierRef = useRef<Uint8Array | null>(null);
   const refreshFlight = useRef<Promise<void> | null>(null);
+  const refreshGenRef = useRef(0);
   const lockTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const sessionMaxTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
   const sessionUnlockedAtRef = useRef<number | null>(null);
   const returnToCalculator = useRef(false);
   const autoLockDelayMsRef = useRef(autoLockOptionById(DEFAULT_AUTO_LOCK_OPTION_ID).delayMs);
+  const bootSyncPendingRef = useRef(false);
 
   const clearSessionMaxTimer = useCallback(() => {
     if (sessionMaxTimer.current) {
@@ -145,6 +148,7 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
     setChainTipHeight(null);
     setLastRefreshedAt(null);
     setCalculatorUnlockPinState(null);
+    bootSyncPendingRef.current = false;
   }, [clearSessionMaxTimer]);
 
   const showCalculator = useCallback(() => {
@@ -204,11 +208,20 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
     setCalculatorUnlockPinState(pin);
   }, []);
 
+  const completeBootSync = useCallback(() => {
+    bootSyncPendingRef.current = false;
+  }, []);
+
   const setSession = useCallback((wallet: DerivedWallet | null, options?: { appPin?: string }) => {
     if (wallet !== sessionRef.current) {
       wipeDerived(sessionRef.current);
+      const wasEmpty = sessionRef.current == null;
       sessionRef.current = wallet;
       setSessionState(wallet);
+      if (wallet && wasEmpty) {
+        bootSyncPendingRef.current = true;
+        setUtxosLoaded(false);
+      }
     }
     if (!wallet) {
       spendPinVerifierRef.current = null;
@@ -287,16 +300,23 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
     [],
   );
 
-  const refresh = useCallback(async () => {
-    if (refreshFlight.current) return refreshFlight.current;
+  const refresh = useCallback(async (options?: { force?: boolean }) => {
+    const force = options?.force === true;
+    if (!force && refreshFlight.current) {
+      return refreshFlight.current;
+    }
+    const gen = ++refreshGenRef.current;
+    const stale = () => refreshGenRef.current !== gen;
+
     const run = (async () => {
       const current = sessionRef.current;
       if (!current) return;
       setChainRefreshing(true);
       try {
         const scanBounds = await getWalletScanBounds(current.network);
+        if (stale() || sessionRef.current !== current) return;
         const utxos = await listWalletUtxoRows(current, scanBounds);
-        if (sessionRef.current !== current) return;
+        if (stale() || sessionRef.current !== current) return;
         setUtxoRows(utxos);
         setUtxosLoaded(true);
         setError(null);
@@ -305,7 +325,7 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
           fetchWalletTxs(current, scanBounds),
           testMempoolConnection(current.network),
         ]);
-        if (sessionRef.current !== current) return;
+        if (stale() || sessionRef.current !== current) return;
         setBalanceSats(breakdown.total);
         setPendingBalanceSats(breakdown.pending);
         setTxs(history);
@@ -313,7 +333,7 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
         setLastRefreshedAt(Date.now());
         try {
           const expanded = await syncAddressDiscovery(current);
-          if (!expanded || sessionRef.current !== current) return;
+          if (!expanded || stale() || sessionRef.current !== current) return;
           const nextBounds = await getWalletScanBounds(current.network);
           const [nextUtxos, nextBreakdown, nextHistory, nextTip] = await Promise.all([
             listWalletUtxoRows(current, nextBounds),
@@ -321,7 +341,7 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
             fetchWalletTxs(current, nextBounds),
             testMempoolConnection(current.network),
           ]);
-          if (sessionRef.current !== current) return;
+          if (stale() || sessionRef.current !== current) return;
           setUtxoRows(nextUtxos);
           setBalanceSats(nextBreakdown.total);
           setPendingBalanceSats(nextBreakdown.pending);
@@ -332,14 +352,20 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
           console.warn('syncAddressDiscovery', advanceErr);
         }
       } catch (err) {
+        if (stale()) return;
         setUtxosLoaded(true);
         setError(formatChainHttpError(err));
       } finally {
-        setChainRefreshing(false);
+        if (!stale()) {
+          setChainRefreshing(false);
+        }
       }
     })();
+
     refreshFlight.current = run.finally(() => {
-      refreshFlight.current = null;
+      if (refreshGenRef.current === gen) {
+        refreshFlight.current = null;
+      }
     });
     return refreshFlight.current;
   }, []);
@@ -379,9 +405,8 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
   }, [vault]);
 
   useEffect(() => {
-    if (session) {
-      void refresh();
-    }
+    if (!session || bootSyncPendingRef.current) return;
+    void refresh({ force: true });
   }, [refresh, session]);
 
   useEffect(() => {
@@ -479,6 +504,7 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
       setCalculatorUnlockPin,
       refresh,
       wipeLocal,
+      completeBootSync,
     }),
     [
       ready,
@@ -510,6 +536,7 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
       setCalculatorUnlockPin,
       refresh,
       wipeLocal,
+      completeBootSync,
     ],
   );
 

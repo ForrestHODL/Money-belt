@@ -24,31 +24,42 @@ function UtxoRow({
   onCopied: (label: string) => void;
 }) {
   const confirmed = isTxConfirmed(row.status);
+  const heading = row.label?.trim()
+    ? row.label.trim()
+    : row.keyChain === 0
+      ? `Index ${row.keyIndex}`
+      : 'Change';
   return (
     <Panel style={!confirmed ? [styles.pendingPanel, { borderColor: colors.border }] : undefined}>
+      <Eyebrow>{heading}</Eyebrow>
       <View style={styles.rowTop}>
         <Text style={[styles.amount, { color: colors.foreground }]}>
           {formatBalance(row.value, unit, coin)}
+          {!confirmed ? (
+            <Text style={{ color: colors.mutedForeground, fontWeight: '600' }}> (unconfirmed)</Text>
+          ) : null}
         </Text>
-        <View
-          style={[
-            styles.statusChip,
-            {
-              backgroundColor: confirmed ? colors.primary : colors.secondary,
-              borderColor: colors.border,
-            },
-          ]}
-        >
-          <Text
-            style={{
-              color: confirmed ? colors.primaryForeground : colors.foreground,
-              fontSize: 11,
-              fontWeight: '700',
-            }}
+        {confirmed ? (
+          <View
+            style={[
+              styles.statusChip,
+              {
+                backgroundColor: colors.primary,
+                borderColor: colors.border,
+              },
+            ]}
           >
-            {confirmed ? 'Confirmed' : 'Unconfirmed'}
-          </Text>
-        </View>
+            <Text
+              style={{
+                color: colors.primaryForeground,
+                fontSize: 11,
+                fontWeight: '700',
+              }}
+            >
+              Confirmed
+            </Text>
+          </View>
+        ) : null}
       </View>
       <Text style={[styles.metaLabel, { color: colors.mutedForeground }]}>Output</Text>
       <Text style={[styles.metaValue, { color: colors.foreground }]}>
@@ -119,6 +130,12 @@ export default function UtxosScreen() {
   );
 
   const totalSats = utxoRows.reduce((sum, row) => sum + row.value, 0);
+  const sortedRows = [...utxoRows].sort((a, b) => {
+    const aConfirmed = isTxConfirmed(a.status);
+    const bConfirmed = isTxConfirmed(b.status);
+    if (aConfirmed !== bConfirmed) return aConfirmed ? 1 : -1;
+    return b.value - a.value;
+  });
   const initialLoad = session != null && !utxosLoaded && !error;
 
   function showCopied(label: string) {
@@ -153,7 +170,7 @@ export default function UtxosScreen() {
       ) : error && utxoRows.length === 0 ? (
         <Panel style={styles.emptyPanel}>
           <Text style={[styles.emptyTitle, { color: colors.destructive }]}>{error}</Text>
-          <ActionButton title="Retry" icon="refresh-cw" tone="secondary" onPress={() => void refresh()} />
+          <ActionButton title="Retry" icon="refresh-cw" tone="secondary" onPress={() => void refresh({ force: true })} />
         </Panel>
       ) : utxoRows.length === 0 ? (
         <Panel style={styles.emptyPanel}>
@@ -167,7 +184,7 @@ export default function UtxosScreen() {
         </Panel>
       ) : (
         <View style={styles.list}>
-          {utxoRows.map((row) => (
+          {sortedRows.map((row) => (
             <UtxoRow
               key={`${row.txid}:${row.vout}`}
               row={row}
@@ -185,7 +202,7 @@ export default function UtxosScreen() {
           title={chainRefreshing ? 'Reloading…' : 'Reload UTXOs'}
           icon="refresh-cw"
           tone="quiet"
-          onPress={() => void refresh()}
+          onPress={() => void refresh({ force: true })}
           disabled={chainRefreshing}
         />
       ) : null}

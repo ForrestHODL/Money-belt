@@ -24,6 +24,12 @@ export async function getReceiveLabel(network: BitcoinNetwork, receiveIndex: num
   return store[network]?.[String(receiveIndex)]?.trim() ?? '';
 }
 
+/** All receive-address labels for one network (key = receive index string). */
+export async function getReceiveLabelMap(network: BitcoinNetwork): Promise<Record<string, string>> {
+  const store = await readStore();
+  return { ...(store[network] ?? {}) };
+}
+
 export async function setReceiveLabel(
   network: BitcoinNetwork,
   receiveIndex: number,

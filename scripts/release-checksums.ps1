@@ -25,5 +25,6 @@ $dir = Split-Path $OutFile -Parent
 if (-not (Test-Path $dir)) {
   New-Item -ItemType Directory -Path $dir -Force | Out-Null
 }
-Set-Content -Path $OutFile -Value ($lines -join "`n") -Encoding utf8NoBOM
+$utf8NoBom = New-Object System.Text.UTF8Encoding $false
+[System.IO.File]::WriteAllText($OutFile, ($lines -join "`n"), $utf8NoBom)
 Write-Host "Wrote $OutFile"

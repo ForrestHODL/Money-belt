@@ -66,18 +66,21 @@ function CoinRow({
         {selected ? <Feather name="check" size={14} color={colors.primaryForeground} /> : null}
       </View>
       <View style={styles.coinBody}>
+        {row.label ? (
+          <Text style={[styles.coinLabel, { color: colors.mutedForeground }]} numberOfLines={1}>
+            {row.label}
+          </Text>
+        ) : null}
         <View style={styles.coinTop}>
           <Text style={[styles.coinAmount, { color: colors.foreground }]}>
             {formatBalance(row.value, amountUnit, coinLabel)}
+            {!confirmed ? (
+              <Text style={{ color: colors.mutedForeground, fontWeight: '600' }}> (unconfirmed)</Text>
+            ) : null}
           </Text>
-          <Text
-            style={[
-              styles.coinStatus,
-              { color: confirmed ? colors.primary : colors.mutedForeground },
-            ]}
-          >
-            {confirmed ? 'Confirmed' : 'Unconfirmed'}
-          </Text>
+          {confirmed ? (
+            <Text style={[styles.coinStatus, { color: colors.primary }]}>Confirmed</Text>
+          ) : null}
         </View>
         <Text style={[styles.coinMeta, { color: colors.mutedForeground }]} numberOfLines={1}>
           {row.txid.slice(0, 10)}…:{row.vout} · {row.derivationPath}
@@ -187,6 +190,7 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
   },
   coinBody: { flex: 1, gap: 4 },
+  coinLabel: { fontSize: 11, fontWeight: '700', letterSpacing: 0.4, textTransform: 'uppercase' },
   coinTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   coinAmount: { fontSize: 15, fontWeight: '700' },
   coinStatus: { fontSize: 11, fontWeight: '600' },

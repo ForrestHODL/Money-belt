@@ -8,7 +8,7 @@ import { IS_BETA_BUILD } from '@/constants/buildInfo';
 import { ActionButton, Eyebrow, Page, Panel, Wordmark } from '@/components/WalletUI';
 import { useWallet } from '@/context/WalletContext';
 import { useColors } from '@/hooks/useColors';
-import { formatBalance } from '@/services/bitcoin';
+import { formatBalance, isTxConfirmed } from '@/services/bitcoin';
 import { networkCoinLabel } from '@/services/network';
 export default function WalletHomeScreen() {
   const colors = useColors();
@@ -19,17 +19,22 @@ export default function WalletHomeScreen() {
     pendingBalanceSats,
     error,
     refresh,
+    chainRefreshing,
+    completeBootSync,
     chainTipHeight,
     balanceDisplayUnit,
     setBalanceDisplayUnit,
+    utxoRows,
   } = useWallet();
+  const pendingUtxos = utxoRows.filter((row) => !isTxConfirmed(row.status));
   const coin = networkCoinLabel(session?.network ?? 'mainnet');
 
   useFocusEffect(
     useCallback(() => {
       if (!session) return;
-      void refresh();
-    }, [session, refresh]),
+      completeBootSync();
+      void refresh({ force: true });
+    }, [completeBootSync, session, refresh]),
   );
 
   function toggleBalanceUnit() {
@@ -66,7 +71,7 @@ export default function WalletHomeScreen() {
         {pendingBalanceSats != null && pendingBalanceSats !== 0 ? (
           <Pressable onPress={toggleBalanceUnit}>
             <Text style={[styles.heroCopy, { color: colors.primary }]}>
-              {formatBalance(pendingBalanceSats, balanceDisplayUnit, coin)} pending confirmation
+              {formatBalance(pendingBalanceSats, balanceDisplayUnit, coin)} (unconfirmed)
             </Text>
           </Pressable>
         ) : null}
@@ -82,11 +87,32 @@ export default function WalletHomeScreen() {
           <Text style={[styles.heroCopy, { color: colors.destructive }]}>{error}</Text>
         ) : null}
       </Panel>
+      {pendingUtxos.length > 0 ? (
+        <Panel style={styles.pendingPanel}>
+          <Eyebrow>Pending outputs</Eyebrow>
+          {pendingUtxos.map((row) => (
+            <View key={`${row.txid}:${row.vout}`} style={styles.pendingRow}>
+              <Text style={[styles.pendingAmount, { color: colors.foreground }]}>
+                {formatBalance(row.value, balanceDisplayUnit, coin)}
+                <Text style={{ color: colors.mutedForeground }}> (unconfirmed)</Text>
+              </Text>
+              <Text style={[styles.pendingMeta, { color: colors.mutedForeground }]} selectable numberOfLines={1}>
+                {row.label ?? row.address}
+              </Text>
+            </View>
+          ))}
+        </Panel>
+      ) : null}
       <View style={styles.quickActions}>
         <ActionButton title="Receive" icon="arrow-down-left" tone="secondary" onPress={() => router.push('/receive')} />
         <ActionButton title="Send" icon="arrow-up-right" tone="secondary" onPress={() => router.push('/send')} />
       </View>
-      <ActionButton title="Refresh now" icon="refresh-cw" tone="quiet" onPress={() => void refresh()} />
+      <ActionButton
+        title={chainRefreshing ? 'Refreshing…' : 'Refresh now'}
+        icon="refresh-cw"
+        tone="quiet"
+        onPress={() => void refresh({ force: true })}
+      />
     </Page>
   );
 }
@@ -105,4 +131,8 @@ const styles = StyleSheet.create({
   balancePressed: { opacity: 0.75 },
   heroCopy: { fontSize: 13, lineHeight: 20 },
   quickActions: { flexDirection: 'row', gap: 10 },
+  pendingPanel: { gap: 10 },
+  pendingRow: { gap: 4 },
+  pendingAmount: { fontSize: 15, fontWeight: '700' },
+  pendingMeta: { fontSize: 11, lineHeight: 16 },
 });

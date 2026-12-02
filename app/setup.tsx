@@ -182,7 +182,7 @@ export default function SetupScreen() {
       setEnrollmentPin(null);
       setSelectedNetwork(importNetwork);
       setSession(wallet, { appPin: pin });
-      router.replace('/(tabs)');
+      router.replace('/wallet-boot');
     } catch (error) {
       setMessage(error instanceof Error ? error.message : 'Enrollment failed.');
     } finally {

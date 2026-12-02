@@ -4,15 +4,17 @@ import { useRouter, type Href } from 'expo-router';
 import { ActionButton, Panel } from '@/components/WalletUI';
 import { useColors } from '@/hooks/useColors';
 import { hasBackend } from '@/services/network';
+import { useWallet } from '@/context/WalletContext';
 
 export function MainnetBackendBanner() {
   const colors = useColors();
   const router = useRouter();
+  const { session, lastRefreshedAt } = useWallet();
   const [configured, setConfigured] = useState<boolean | null>(null);
 
   useEffect(() => {
     void hasBackend('mainnet').then(setConfigured);
-  }, []);
+  }, [session, lastRefreshedAt]);
 
   if (configured !== false) return null;
 

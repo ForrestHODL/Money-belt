@@ -207,6 +207,27 @@ if (!fs.existsSync(path.join(root, 'android'))) {
   run('npx', ['expo', 'prebuild', '--platform', 'android', '--no-install']);
 }
 
+function syncAndroidVersionFromAppJson() {
+  const appGradle = path.join(root, 'android', 'app', 'build.gradle');
+  const appJsonPath = path.join(root, 'app.json');
+  if (!fs.existsSync(appGradle) || !fs.existsSync(appJsonPath)) {
+    return;
+  }
+  const expo = JSON.parse(fs.readFileSync(appJsonPath, 'utf8')).expo || {};
+  const versionName = String(expo.version || '0.0.0');
+  const versionCode = expo.android?.versionCode;
+  if (versionCode == null) {
+    return;
+  }
+  let gradle = fs.readFileSync(appGradle, 'utf8');
+  gradle = gradle.replace(/versionCode\s+\d+/, `versionCode ${versionCode}`);
+  gradle = gradle.replace(/versionName\s+"[^"]*"/, `versionName "${versionName}"`);
+  fs.writeFileSync(appGradle, gradle);
+  console.log(`Synced Android version: ${versionName} (${versionCode})`);
+}
+
+syncAndroidVersionFromAppJson();
+
 const reactNativeArchitectures = parseReactNativeArchitectures();
 console.log(`Building APK for ABIs: ${reactNativeArchitectures}`);
 

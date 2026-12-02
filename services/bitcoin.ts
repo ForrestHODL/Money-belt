@@ -10,6 +10,7 @@ import {
 } from '@/services/network';
 import { formatMempoolApiHttpError } from '@/services/chainErrors';
 import { chainHttpFetch } from '@/services/httpClient';
+import { getReceiveLabelMap } from '@/services/receiveLabels';
 import { randomBytes } from '@noble/hashes/utils';
 
 type BtcNetwork = typeof btc.NETWORK | typeof btc.TEST_NETWORK;
@@ -56,6 +57,8 @@ export type TaggedUtxo = Utxo & AddressKeyRef;
 export type WalletUtxoRow = TaggedUtxo & {
   address: string;
   derivationPath: string;
+  /** User label from Receive (external /0/i only). */
+  label?: string;
 };
 
 export const DUST_SATS = 546;
@@ -189,6 +192,50 @@ export async function fetchAddressSummary(
 
 export async function fetchUtxos(network: BitcoinNetwork, address: string): Promise<Utxo[]> {
   return mempoolApi<Utxo[]>(network, `/address/${address}/utxo`);
+}
+
+/** Outputs from mempool txs paying this address (some backends omit these from `/utxo`). */
+export async function fetchMempoolUtxosForAddress(
+  network: BitcoinNetwork,
+  address: string,
+): Promise<Utxo[]> {
+  const txs = await fetchMempoolTxs(network, address).catch(() => [] as ChainTx[]);
+  const utxos: Utxo[] = [];
+  for (const tx of txs) {
+    if (isTxConfirmed(tx.status)) continue;
+    tx.vout.forEach((out, vout) => {
+      if (out.scriptpubkey_address === address && out.value > 0) {
+        utxos.push({
+          txid: tx.txid,
+          vout,
+          value: out.value,
+          status: { confirmed: false },
+        });
+      }
+    });
+  }
+  return utxos;
+}
+
+export async function fetchUtxosIncludingMempool(
+  network: BitcoinNetwork,
+  address: string,
+): Promise<Utxo[]> {
+  const [chainUtxos, mempoolUtxos] = await Promise.all([
+    fetchUtxos(network, address),
+    fetchMempoolUtxosForAddress(network, address),
+  ]);
+  const merged = new Map<string, Utxo>();
+  for (const utxo of chainUtxos) {
+    merged.set(utxoOutpointKey(utxo), utxo);
+  }
+  for (const utxo of mempoolUtxos) {
+    const key = utxoOutpointKey(utxo);
+    if (!merged.has(key)) {
+      merged.set(key, utxo);
+    }
+  }
+  return [...merged.values()];
 }
 
 export async function fetchTxs(network: BitcoinNetwork, address: string): Promise<ChainTx[]> {
@@ -497,7 +544,7 @@ export async function gatherWalletUtxos(
     const indices = Array.from({ length: count }, (_, i) => i);
     const batches = await mapWithConcurrency(indices, UTXO_ADDRESS_SCAN_CONCURRENCY, async (i) => {
       const { address } = addressAt(i);
-      const utxos = await fetchUtxos(wallet.network, address);
+      const utxos = await fetchUtxosIncludingMempool(wallet.network, address);
       return utxos.map((utxo) => ({
         ...utxo,
         keyChain,
@@ -517,13 +564,18 @@ export async function listWalletUtxoRows(
   wallet: DerivedWallet,
   bounds: WalletScanBounds | number,
 ): Promise<WalletUtxoRow[]> {
-  const tagged = await gatherWalletUtxos(wallet, bounds);
+  const [tagged, labelMap] = await Promise.all([
+    gatherWalletUtxos(wallet, bounds),
+    getReceiveLabelMap(wallet.network),
+  ]);
   return tagged.map((utxo) => {
     const { address } = deriveAddressKey(wallet, utxo);
+    const rawLabel = utxo.keyChain === 0 ? labelMap[String(utxo.keyIndex)]?.trim() : '';
     return {
       ...utxo,
       address,
       derivationPath: addressPathLabel(wallet.network, utxo),
+      label: rawLabel || undefined,
     };
   });
 }
