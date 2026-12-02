@@ -67,7 +67,6 @@ export function SecuritySettingsSection({ network }: Props) {
             void (async () => {
               try {
                 await wipeLocal();
-                router.replace('/setup');
               } catch (error) {
                 Alert.alert(
                   'Cannot wipe',

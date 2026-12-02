@@ -3,6 +3,7 @@ import { Platform } from 'react-native';
 import { Feather } from '@expo/vector-icons';
 import { Tabs } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { TabsSessionGuard } from '@/components/TabsSessionGuard';
 import { useColors } from '@/hooks/useColors';
 
 export default function TabLayout() {
@@ -11,7 +12,9 @@ export default function TabLayout() {
   const bottomInset = Platform.OS === 'web' ? 34 : insets.bottom;
 
   return (
-    <Tabs
+    <>
+      <TabsSessionGuard />
+      <Tabs
       screenOptions={{
         headerShown: false,
         tabBarActiveTintColor: colors.primary,
@@ -92,6 +95,7 @@ export default function TabLayout() {
           ),
         }}
       />
-    </Tabs>
+      </Tabs>
+    </>
   );
 }

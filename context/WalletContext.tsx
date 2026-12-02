@@ -149,6 +149,13 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
 
   const showCalculator = useCallback(() => {
     const go = () => {
+      if (typeof router.dismissAll === 'function') {
+        try {
+          router.dismissAll();
+        } catch {
+          /* not every stack supports dismissAll */
+        }
+      }
       const navigation = rootNavigation;
       if (navigation?.isReady()) {
         navigation.dispatch({
@@ -341,11 +348,11 @@ export function WalletProvider({ children }: { children: React.ReactNode }) {
     if (!sessionRef.current) {
       throw new Error('Unlock the wallet before wiping the local vault.');
     }
-    lock();
     await destroyVault();
+    vaultRef.current = null;
     setVault(null);
-    showCalculator();
-  }, [lock, showCalculator]);
+    lockToCalculator();
+  }, [lockToCalculator]);
 
   useEffect(() => {
     let cancelled = false;

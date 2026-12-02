@@ -25,7 +25,7 @@ export default function UnlockScreen() {
     selectedNetwork,
     calculatorUnlockPin,
     setCalculatorUnlockPin,
-    lock,
+    lockToCalculator,
     reloadVaultFromDisk,
   } = useWallet();
   const needsYubi = vaultUsesYubi(vault);
@@ -64,9 +64,8 @@ export default function UnlockScreen() {
       setMessage(detail);
       if (vaultWasWipedMessage(detail)) {
         await reloadVaultFromDisk();
-        lock();
         setCalculatorUnlockPin(null);
-        router.replace('/' as Href);
+        lockToCalculator();
         return;
       }
       if (fromCalculator) {

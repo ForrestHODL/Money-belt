@@ -173,6 +173,10 @@ npx tsc --noEmit
 
 **Found a security issue?** [Report privately via GitHub Security Advisories](https://github.com/ForrestHODL/Money-belt/security/advisories/new)—not a public issue.
 
+## Support the project
+
+If Money Belt is useful to you, you can tip or support development on **[coinos.io/moneybelt](https://coinos.io/moneybelt)** (Lightning / on-chain as offered there). Optional—not required to use the wallet.
+
 ## License
 
 MIT — see [LICENSE](./LICENSE).
