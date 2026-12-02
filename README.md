@@ -8,6 +8,8 @@ Stealth Android **mainnet** Bitcoin wallet: it opens as a graphing calculator. S
 
 ## Get the APK
 
+**Latest release:** [v1.0.0](https://github.com/ForrestHODL/Money-belt/releases/tag/v1.0.0)
+
 1. Open **[Releases](https://github.com/ForrestHODL/Money-belt/releases)** on GitHub.
 2. Download **`money-belt-v1.0.0.apk`** (arm64).
 3. Install:
