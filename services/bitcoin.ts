@@ -1,4 +1,4 @@
-import { HDKey } from '@scure/bip32';
+import { HDKey, HARDENED_OFFSET } from '@scure/bip32';
 import { mnemonicToSeedSync } from '@scure/bip39';
 import * as btc from '@scure/btc-signer';
 import { hex } from '@scure/base';
@@ -85,7 +85,7 @@ export type ChainTx = {
 };
 
 export function addressPathLabel(network: BitcoinNetwork, ref: AddressKeyRef): string {
-  return `${derivationPathFor(network)}/${ref.keyChain}/${ref.keyIndex}`;
+  return `${derivationPathFor(network)}/${ref.keyChain}/${ref.keyIndex}'`;
 }
 
 export function receivePathLabel(network: BitcoinNetwork, receiveIndex: number): string {
@@ -118,10 +118,10 @@ export function deriveWallet(mnemonic: string, network: BitcoinNetwork): Derived
 function deriveKeyAtChain(wallet: DerivedWallet, keyChain: KeyChain, keyIndex: number): ReceiveKey {
   const master = HDKey.fromMasterSeed(wallet.seed);
   const account = master.derive(derivationPathFor(wallet.network));
-  const child = account.deriveChild(keyChain).deriveChild(keyIndex);
+  const child = account.deriveChild(keyChain).deriveChild(keyIndex + HARDENED_OFFSET);
   const params = chainParams(wallet.network);
   if (!child.privateKey || !child.publicKey) {
-    throw new Error(`Could not derive key at ${keyChain}/${keyIndex}.`);
+    throw new Error(`Could not derive key at ${keyChain}/${keyIndex}'.`);
   }
   const payment = btc.p2wpkh(child.publicKey, params);
   if (!payment.address || !payment.script) {

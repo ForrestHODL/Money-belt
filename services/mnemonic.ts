@@ -1,5 +1,5 @@
 import { sha256 } from '@noble/hashes/sha256';
-import { entropyToMnemonic, validateMnemonic } from '@scure/bip39';
+import { validateMnemonic } from '@scure/bip39';
 import { wordlist } from '@scure/bip39/wordlists/english';
 
 const WORD_SET = new Set(wordlist);
@@ -22,29 +22,6 @@ export function isBip39Word(word: string): boolean {
 
 export function unknownWords(words: string[]): string[] {
   return words.filter((word) => !isBip39Word(word));
-}
-
-function bitsFromWords(words: string[]): string {
-  return words
-    .map((word) => {
-      const index = wordlist.indexOf(word);
-      if (index < 0) {
-        throw new Error(`Not in the BIP39 list: ${word}`);
-      }
-      return index.toString(2).padStart(11, '0');
-    })
-    .join('');
-}
-
-function bitsToBytes(bits: string): Uint8Array {
-  if (bits.length % 8 !== 0) {
-    throw new Error('Entropy bit length must be a multiple of 8.');
-  }
-  const bytes = new Uint8Array(bits.length / 8);
-  for (let i = 0; i < bytes.length; i += 1) {
-    bytes[i] = Number.parseInt(bits.slice(i * 8, i * 8 + 8), 2);
-  }
-  return bytes;
 }
 
 function prefixToInt(prefix: string[]): bigint {
@@ -105,26 +82,17 @@ export function validTwelfthWords(words11: string[]): string[] {
   return validFinalWords(words11);
 }
 
-/** Completes the last word by setting leftover entropy bits to 0, then applying the BIP39 checksum. */
+/**
+ * Picks a valid final word with leftover entropy bits set to zero (first entry from {@link validFinalWords}).
+ * For 23 words there are 8 valid 24th words; for 11 words there are 128 valid 12th words.
+ */
 export function completeChecksumWord(prefix: string[]): string {
-  const unknown = unknownWords(prefix);
-  if (unknown.length > 0) {
-    throw new Error(`Not in the BIP39 list: ${unknown.join(', ')}`);
-  }
-  let entropyBits: string;
-  if (prefix.length === 11) {
-    entropyBits = `${bitsFromWords(prefix)}0000000`;
-  } else if (prefix.length === 23) {
-    entropyBits = `${bitsFromWords(prefix)}000`;
-  } else {
-    throw new Error('Auto checksum needs 11 words or 23 words.');
-  }
-  const mnemonic = entropyToMnemonic(bitsToBytes(entropyBits), wordlist);
-  const last = mnemonic.split(' ').at(-1);
-  if (!last) {
+  const options = validFinalWords(prefix);
+  const word = options[0];
+  if (!word) {
     throw new Error('Could not compute the checksum word.');
   }
-  return last;
+  return word;
 }
 
 function completeWithChecksum(prefix: string[], checksumWord?: string): string {

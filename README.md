@@ -6,7 +6,7 @@
 >
 > **By installing, building, or using Money Belt you take full responsibility** for any outcome, including **loss of Bitcoin**. Use only amounts you can afford to lose. Maintain your own offline phrase backup.
 >
-> All shipped versions are **beta** (current: **`v0.1.0-beta.3`**). Full notice: **[docs/BETA.md](docs/BETA.md)**.
+> All shipped versions are **beta** (current: **`v0.1.0-beta.4`**). Full notice: **[docs/BETA.md](docs/BETA.md)**.
 
 Stealth Android **mainnet** Bitcoin wallet: it opens as a graphing calculator. StrongBox + **YubiKey 5 NFC (PIV)** guard the seed on the device. You supply your own [Mempool](https://mempool.space/) API (clearnet or `.onion` + Tor). Money Belt does **not** generate a seed for you - you import a BIP39 phrase you created offline.
 
@@ -37,32 +37,32 @@ The launcher name is **Graphing Calculator**. Wallet flows open only after your 
 
 ## Get the APK
 
-**Latest release:** [v0.1.0-beta.3](https://github.com/ForrestHODL/Money-belt/releases/latest) (beta software)
+**Latest release:** [v0.1.0-beta.4](https://github.com/ForrestHODL/Money-belt/releases/latest) (beta software)
 
 1. Open **[Releases](https://github.com/ForrestHODL/Money-belt/releases/latest)** on GitHub, or use the **Releases** link on the repo homepage.
-2. Download **`money-belt-v0.1.0-beta.3.apk`** (arm64).
+2. Download **`money-belt-v0.1.0-beta.4.apk`** (arm64).
 3. Install:
    - **ADB:** `adb install -r money-belt.apk`
    - **Or** copy to the phone → allow “Install unknown apps” for your file app → open the APK.
 
 The launcher shows **Graphing Calculator**. That is intentional.
 
-**v0.1.0-beta.3 package name:** the published APK uses Android package `com.graphingcalc.tools`. Building from source with `MONEY_BELT_VARIANT=public` produces `io.moneybelt.wallet` so it can sit beside a personal install. On Windows, native release builds may hit path-length limits - use **WSL/Linux** or CI for `io.moneybelt.wallet` builds.
+**v0.1.0-beta.4 package name:** the published APK uses Android package `com.graphingcalc.tools`. Building from source with `MONEY_BELT_VARIANT=public` produces `io.moneybelt.wallet` so it can sit beside a personal install. On Windows, native release builds may hit path-length limits - use **WSL/Linux** or CI for `io.moneybelt.wallet` builds.
 
 ### Verify the download
 
-Before installing, check **SHA-256** against the value in the [release notes](https://github.com/ForrestHODL/Money-belt/releases/tag/v0.1.0-beta.3) or [`release/SHA256SUMS`](release/SHA256SUMS).
+Before installing, check **SHA-256** against the value in the [release notes](https://github.com/ForrestHODL/Money-belt/releases/tag/v0.1.0-beta.4) or [`release/SHA256SUMS`](release/SHA256SUMS).
 
 **Windows (PowerShell)** after download:
 
 ```powershell
-(Get-FileHash .\money-belt-v0.1.0-beta.3.apk -Algorithm SHA256).Hash.ToLower()
+(Get-FileHash .\money-belt-v0.1.0-beta.4.apk -Algorithm SHA256).Hash.ToLower()
 ```
 
 **Linux / macOS / WSL:**
 
 ```bash
-sha256sum money-belt-v0.1.0-beta.3.apk
+sha256sum money-belt-v0.1.0-beta.4.apk
 ```
 
 The hash must match exactly. More detail: [docs/VERIFY_DOWNLOAD.md](docs/VERIFY_DOWNLOAD.md).
@@ -95,8 +95,10 @@ Use a BIP85-compatible tool offline (another hardware wallet, Specter, etc.) to 
 
 1. Offline, roll dice and map to [BIP39 wordlist](https://github.com/bitcoin/bips/blob/master/bip-0039/english.txt) until you have **11 valid words**.
 2. In setup (**Import 12 or 24 words**), type those **11 words**.
-3. Tap **Fill checksum** or choose the correct **12th word** from the short list. Money Belt computes the [BIP39 checksum](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki) and completes the phrase.
-4. For **24 words**, use **23 words** + Fill checksum / pick the 24th.
+3. Tap **Fill checksum** (leftover entropy bits `0000000`) or pick **one of 128 valid 12th words** from the list. Each word’s checksum satisfies [BIP39](https://github.com/bitcoin/bips/blob/master/bip-0039.mediawiki).
+4. For **24 words**, enter **23 words**, then pick **one of 8 valid 24th words** (the first 3 bits of that word supply the remaining entropy; Fill checksum uses `000`).
+
+**Derivation:** receive and change use **hardened** address indices (`m/84'/0'/0'/0/0'`, not `…/0/0`). This differs from earlier beta APKs; use the matching version or standard BIP84 software for restore.
 
 General offline guidance (dice / entropy):  
 **[Blockstream  -  Generate a recovery phrase offline](https://help.blockstream.com/generate-recovery-phrase-offline)**

@@ -153,7 +153,7 @@ Auto-lock: **15 minutes** max unlocked session while the app may stay open; back
 
 | Topic | Behavior |
 |-------|----------|
-| Change addresses | BIP84 **internal** chain (`m/84'/0'/0'/1/k`) |
+| Change addresses | BIP84 **internal** chain, **hardened** address index (`m/84'/0'/0'/1/k'`) |
 | Address reuse | Receive index advances; gap limit 20 on refresh |
 | Coin selection | Simple largest-first / user coin control - not privacy-focused |
 | Stonewall | Heuristic on-chain privacy; not a protocol with a cooperating receiver |

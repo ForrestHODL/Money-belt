@@ -332,9 +332,9 @@ export default function SetupScreen() {
                 : words.length === 12 || words.length === 24
                   ? ' Checking BIP39 checksum…'
                   : words.length === 11
-                    ? ' Tap Fill checksum or pick the 12th word. That becomes a full 12-word phrase.'
+                    ? ' Pick one of 128 valid 12th words below, or tap Fill checksum (uses leftover entropy bits 0000000).'
                     : words.length === 23
-                      ? ' Tap Fill checksum or pick the 24th word. That becomes a full 24-word phrase.'
+                      ? ' Pick one of 8 valid 24th words below. The first 3 bits of that word finish the entropy; tap Fill checksum to use 000.'
                       : ' Paste a 12-word or 24-word phrase.'}
             </Text>
             {phraseError ? (
